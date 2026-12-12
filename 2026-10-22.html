@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub 热门 Top 10 分析与小红书文案（10 月 22 日版）</title>
+<meta name="description" content="GitHub 热门 Top 10 开源项目分析，以及每个项目可直接发布的小红书笔记（标题、正文、标签、3 张配图）。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f4ee;--panel:#fffdf9;--ink:#1a1b1f;--muted:#6b6862;--line:#e6dfd3;--acc:#e8453c;--acc-ink:#fff;--soft:#f1ebe1;--code:#16181d;--code-ink:#e9e6df}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111318;--panel:#181b21;--ink:#ecebe7;--muted:#9b9a94;--line:#2a2e36;--acc:#ff6b5e;--acc-ink:#111;--soft:#1f232a;--code:#0c0e12;--code-ink:#e9e6df}}
+:root[data-theme="dark"]{--bg:#111318;--panel:#181b21;--ink:#ecebe7;--muted:#9b9a94;--line:#2a2e36;--acc:#ff6b5e;--acc-ink:#111;--soft:#1f232a;--code:#0c0e12;--code-ink:#e9e6df}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{white-space:nowrap;font-weight:900;letter-spacing:.5px;margin-right:auto;color:var(--ink);text-decoration:none}
+.brand b{color:var(--acc)}
+.ed{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.ed.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gh{font-size:14px;color:var(--muted);text-decoration:none}
+.hero{max-width:1240px;margin:0 auto;padding:56px 16px 24px}
+.kick{display:inline-block;font:600 13px "JetBrains Mono",monospace;color:var(--acc);letter-spacing:1px;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,5vw,56px);line-height:1.15;margin:10px 0 14px;font-weight:900;letter-spacing:-.5px}
+.meta{color:var(--muted);font-size:15px}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:var(--acc);color:var(--acc-ink);text-decoration:none;font-weight:700;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto;padding:8px 16px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}
+nav.toc{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;font-size:14px;border-left:2px solid var(--line);padding-left:14px}
+nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:4px 0}
+nav.toc a:hover{color:var(--acc)}
+nav.toc a.l1{color:var(--ink);font-weight:700;margin-top:12px}
+main{min-width:0}
+main h1{font-size:28px;margin:48px 0 8px;padding-top:8px;border-top:3px solid var(--ink)}
+main h2{font-size:22px;margin:40px 0 10px}
+main p,main li{max-width:72ch}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:nth-child(1){white-space:nowrap}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;margin:28px 0}
+.note h2{margin-top:0;font-size:24px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 20px}
+.gallery figure{margin:0;position:relative}
+.gallery img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block;background:var(--soft)}
+.gallery figcaption{position:absolute;top:8px;left:8px;font:600 12px "JetBrains Mono",monospace;background:rgba(0,0,0,.55);color:#fff;padding:2px 8px;border-radius:999px}
+ul.titles{list-style:none;padding:0;margin:8px 0 16px}
+ul.titles li{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;max-width:none}
+.code{position:relative;margin:12px 0 16px}
+pre{background:var(--code);color:var(--code-ink);border-radius:14px;padding:20px;overflow:auto;font:14px/1.75 "Noto Sans SC","JetBrains Mono",monospace;white-space:pre-wrap;margin:0}
+code{font-family:inherit}
+.copy{border:0;cursor:pointer;font:700 13px "Noto Sans SC",sans-serif;border-radius:10px;padding:8px 12px;background:var(--acc);color:var(--acc-ink);flex:none}
+.code .copy{position:absolute;top:10px;right:10px}
+.copy.small{padding:4px 10px;font-size:12px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.copy.done{background:#2f9e44;color:#fff;border-color:#2f9e44}
+p.tags{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:none}
+.tagtext{color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center;padding:28px 16px}
+@media (max-width:900px){.bar{gap:8px}.brand{font-size:15px}.ed{font-size:12px;padding:4px 10px}.gh{display:none}.hm{display:none}.hero{padding-top:32px}.wrap{grid-template-columns:1fr}nav.toc{display:none}.note{padding:16px}.gallery{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory}.gallery figure{scroll-snap-align:start}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar"><a class="brand" href="index.html"><span class="hm">GitHub </span>Top10 <b>×</b> 小红书</a><a class="ed on" href="index.html">10 月 22 日版</a><a class="ed" href="2026-10-13.html">10 月 13 日版</a><a class="gh" href="https://github.com/ai001001/GitHub-Top10-XiaoHongShu" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div></header>
+<section class="hero">
+<span class="kick">10 月 22 日版 · 2026-10-22</span>
+<h1>GitHub 热门 Top 10 分析与小红书文案（10 月 22 日版）</h1>
+<div class="meta">数据来源：GitNova 10 月增长榜（10/1–10/22）。每篇笔记 3 张配图（1080×1440），标题、正文、标签都可以一键复制。</div>
+<div class="dl"><a class="btn" href="downloads/images-2026-10-22.zip" download>下载 30 张配图（zip）</a><a class="btn ghost" href="downloads/report-2026-10-22.docx" download>下载 Word 报告</a><a class="btn ghost" href="https://github.com/ai001001/GitHub-Top10-XiaoHongShu/blob/main/PROMPT.md" target="_blank" rel="noopener">可复用提示词 ↗</a></div>
+</section>
+<div class="wrap">
+<nav class="toc" aria-label="目录"><a class="l2" href="#top-10-榜单">Top 10 榜单</a><a class="l2" href="#口径与筛除说明">口径与筛除说明</a><a class="l2" href="#技术领域分类">技术领域分类</a><a class="l2" href="#技术趋势">技术趋势</a><a class="l2" href="#痛点解决">痛点解决</a><a class="l2" href="#潜力黑马推荐">潜力黑马推荐</a><a class="l1" href="#小红书笔记-每篇-3-张图-标题-正文-标签">小红书笔记（每篇：3 张图 → 标题 → 正文 → 标签）</a><a class="l2" href="#1-photocraft">1. PhotoCraft</a><a class="l2" href="#2-howtolivebetter">2. HowToLiveBetter</a><a class="l2" href="#3-artcraft">3. ArtCraft</a><a class="l2" href="#4-voicestudio">4. VoiceStudio</a><a class="l2" href="#5-mattpocock-skills">5. mattpocock/skills</a><a class="l2" href="#6-strata">6. Strata</a><a class="l2" href="#7-ponytail">7. ponytail</a><a class="l2" href="#8-cleanyourtv">8. cleanyourtv</a><a class="l2" href="#9-orca">9. Orca</a><a class="l2" href="#10-deepinfer">10. DeepInfer</a><a class="l2" href="#数据来源">数据来源</a></nav>
+<main>
+<h2 id="top-10-榜单">Top 10 榜单</h2>
+<p>和 10 月 13 日那一版相比，这次 Top 10 里有 9 个是新面孔，只有 VoiceStudio 留在榜上。新上榜的主要有两类：一类是用 Rust 从零重写的桌面创作软件（PhotoCraft、ArtCraft），另一类是给 AI 编程 Agent 加规矩的技能包（mattpocock/skills、ponytail）。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>排名</th>
+<th>项目</th>
+<th>语言</th>
+<th>10 月新增 Star</th>
+<th>Fork</th>
+<th>最近推送</th>
+<th>一句话核心功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/storytold/photocraft">storytold/photocraft</a></td>
+<td>Rust</td>
+<td>71,147</td>
+<td>12,568</td>
+<td>10-22</td>
+<td>用 Rust 从零重写的类 Photoshop 编辑器，支持图层、蒙版和真实 PSD 文件</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/eternity4719/HowToLiveBetter">eternity4719/HowToLiveBetter</a></td>
+<td>HTML</td>
+<td>35,670</td>
+<td>5,770</td>
+<td>10-15</td>
+<td>498 条有证据支撑的生活指南，涵盖健康、急救、理财、法律、求职</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/storytold/artcraft">storytold/artcraft</a></td>
+<td>Rust</td>
+<td>33,383</td>
+<td>4,702</td>
+<td>10-15</td>
+<td>AI 图像与视频创作的桌面 IDE，可以先搭 3D 场景再生成画面</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/debpalash/VoiceStudio">debpalash/VoiceStudio</a></td>
+<td>Python</td>
+<td>31,009</td>
+<td>7,614</td>
+<td>10-16</td>
+<td>本地运行的开源 ElevenLabs 替代：声音克隆、配音、转写，支持 646 种语言</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/mattpocock/skills">mattpocock/skills</a></td>
+<td>Shell</td>
+<td>28,546</td>
+<td>25,277</td>
+<td>10-22</td>
+<td>给 Claude Code、Codex 用的小型可组合技能：先追问需求，再按 TDD 写代码</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/Niko1221/Strata">Niko1221/Strata</a></td>
+<td>C++</td>
+<td>27,057</td>
+<td>3,077</td>
+<td>10-20</td>
+<td>在普通 PC 上本地运行 125B MoE 大模型的推理引擎，提供 OpenAI 兼容接口</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/DietrichGebert/ponytail">DietrichGebert/ponytail</a></td>
+<td>JavaScript</td>
+<td>24,373</td>
+<td>8,637</td>
+<td>10-10</td>
+<td>让 AI 编程 Agent 只写必要代码的技能，作者称代码量减少约 54%</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/Gathin23/cleanyourtv">Gathin23/cleanyourtv</a></td>
+<td>Java</td>
+<td>22,855</td>
+<td>2,601</td>
+<td>10-22</td>
+<td>通过 ADB 清理 Android TV 预装应用和广告，换上极简桌面</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/stablyai/orca">stablyai/orca</a></td>
+<td>TypeScript</td>
+<td>20,406</td>
+<td>6,127</td>
+<td>10-18</td>
+<td>在隔离的 git worktree 里并行运行多个编程 Agent，带手机端和远程运行</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/deepseek-ai/DeepInfer">deepseek-ai/DeepInfer</a></td>
+<td>Python</td>
+<td>19,615</td>
+<td>1,119</td>
+<td>10-20</td>
+<td>DeepSeek 官方的大规模离线推理框架，面向多 GPU 集群</td>
+</tr>
+</tbody>
+</table></div>
+<p>「10 月新增 Star」统计的是 10 月 1 日至 22 日。Fork 数和最近推送日期取自各项目在 GitNova 详情页的快照，快照时间不完全一致，最多可能相差几天。</p>
+<h2 id="口径与筛除说明">口径与筛除说明</h2>
+<p>这次没能直接读到 GitHub 官方 Trending 页面，所以排名改用 GitNova 的「10 月 Star 增长」榜。GitNova 每 30 分钟从 GitHub Trending 和新项目搜索采集一次，并过滤明显的刷星项目。</p>
+<ul>
+<li><strong>时间窗口</strong>：10 月 1 日至 22 日（共 22 天）。上一版用的是 GitHub 的「近 30 天」口径，所以两版数字不能直接比较。</li>
+<li><strong>对照</strong>：10 月 15 日的 GitHub 官方月榜镜像里，Paperclip、Hindsight、OpenCodeReview 仍在前列。这三个项目上榜主要靠 9 月底的增长，按 10 月单月算都没进前 10。</li>
+<li><strong>排除的 3 个项目</strong>（按数字本应在前 4 名）：</li>
+<li>morluto/rea（+363,525）：约 36.6 万 Star 对应 9.2 万 Fork，比例异常，而且没有出现在 GitHub 官方月榜上，数据无法核实。</li>
+<li>boykopovar/AnyPS5（+44,167）：用途是把 PS5 商业游戏程序移植到 PC，有版权风险，不适合公开推广。</li>
+<li>Ebony-Vinyl/dsh-our-free-model（+35,986）：宣称免登录、无限量免费调用商业大模型，来源与合规性存疑。GitNova 也标注了异常：1.9 万 Star 只有 15 人关注。</li>
+<li><strong>数据可靠性</strong>：DeepInfer 于 10 月 16 日创建，GitNova 提示它的按日计数可能不准。各项目的功能描述主要来自 GitNova 的 README 摘要，发布前请到 GitHub 仓库核对安装方式和当前 Star 数。</li>
+</ul>
+<h2 id="技术领域分类">技术领域分类</h2>
+<p>Top 10 在 10 月共新增约 31.4 万 Star，其中「桌面创作软件」一类就占了三分之一（约 10.5 万），是这次最大的变化。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>领域</th>
+<th>项目</th>
+<th>10 月新增 Star 合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>桌面创作软件（Rust 重写）</td>
+<td>PhotoCraft、ArtCraft</td>
+<td>104,530</td>
+</tr>
+<tr>
+<td>AI 编程 Agent 工具</td>
+<td>mattpocock/skills、ponytail、Orca</td>
+<td>73,325</td>
+</tr>
+<tr>
+<td>实用工具与知识</td>
+<td>HowToLiveBetter、cleanyourtv</td>
+<td>58,525</td>
+</tr>
+<tr>
+<td>本地部署 / 大模型推理</td>
+<td>Strata、DeepInfer</td>
+<td>46,672</td>
+</tr>
+<tr>
+<td>AI 多媒体</td>
+<td>VoiceStudio</td>
+<td>31,009</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="技术趋势">技术趋势</h2>
+<p>大家最关注的方向从上半月的「Agent 基础设施」转向了两件事：用开源替代付费桌面软件，以及管住 AI 编程 Agent。</p>
+<ol>
+<li><strong>开源替代商业桌面软件</strong>：PhotoCraft 对标 Photoshop，ArtCraft 做 AI 创作 IDE，同一组织还在做 Word、PDF、剪辑、Lightroom 的替代。共同点是用 Rust 从零重写；PhotoCraft 还提供 CLI 和 MCP 接口，让 AI 能直接操作。</li>
+<li><strong>给 AI 编程 Agent 立规矩</strong>：mattpocock/skills 让 AI 先追问再动手，ponytail 让 AI 少写代码。大家不再只关心「能不能写」，而是开始关心「写得对不对、写得多不多」。</li>
+<li><strong>多 Agent 并行</strong>：Orca 用 git worktree 隔离多个 Agent，同一个任务可以让几个 Agent 同时做、再挑最好的结果。</li>
+<li><strong>本地部署大模型</strong>：Strata 在单张消费级显卡上跑 125B MoE 模型；DeepInfer 则是 DeepSeek 官方的集群推理框架。一个为个人，一个为机房。</li>
+<li><strong>非代码的实用内容</strong>：HowToLiveBetter（生活指南）和 cleanyourtv（电视去广告）都不是传统开发工具，却拿到了大量 Star，说明 GitHub 的读者已经超出了程序员圈子。</li>
+</ol>
+<h2 id="痛点解决">痛点解决</h2>
+<p>这批项目解决的痛点集中在三处：软件订阅太贵、AI 写代码不受控、大模型跑不动。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>对应项目</th>
+<th>怎么解决</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>修图要订阅 Photoshop，换软件又打不开 PSD</td>
+<td>PhotoCraft</td>
+<td>开源免费，支持图层、蒙版、调整图层和真实 PSD 文件</td>
+</tr>
+<tr>
+<td>健康、理财、维权信息真假难辨</td>
+<td>HowToLiveBetter</td>
+<td>每条建议标注成本、收益、证据等级和原始出处</td>
+</tr>
+<tr>
+<td>AI 生图构图不可控，人物换场景就变脸</td>
+<td>ArtCraft</td>
+<td>先用 3D 素材搭场景再生成，人物迁移时保持姿势和长相</td>
+</tr>
+<tr>
+<td>配音按字收费，素材要传云端</td>
+<td>VoiceStudio</td>
+<td>全本地运行，声音克隆、配音、转写一体</td>
+</tr>
+<tr>
+<td>AI 没问清需求就开写，写完才发现方向错了</td>
+<td>mattpocock/skills</td>
+<td><code>/grill-me</code> 先追问，<code>/tdd</code> 先写失败测试</td>
+</tr>
+<tr>
+<td>想本地跑大模型，但显卡不够</td>
+<td>Strata</td>
+<td>125B MoE 模型在 12–24 GB 显存 + 64 GB 内存的 PC 上运行</td>
+</tr>
+<tr>
+<td>AI 动不动就过度设计，改动又大又贵</td>
+<td>ponytail</td>
+<td>按「不需要就不写、能复用就复用」的阶梯约束 AI</td>
+</tr>
+<tr>
+<td>智能电视开机广告多、预装应用卡</td>
+<td>cleanyourtv</td>
+<td>Wi-Fi ADB 禁用预装应用，换极简桌面，可一键还原</td>
+</tr>
+<tr>
+<td>多个 Agent 同时改代码互相覆盖</td>
+<td>Orca</td>
+<td>每个 Agent 一个独立 worktree，统一界面查看和比较</td>
+</tr>
+<tr>
+<td>大规模离线推理要自己调优并行和算子</td>
+<td>DeepInfer</td>
+<td>官方优化的算子、MoE 并行、确定性采样和结构化输出</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="潜力黑马推荐">潜力黑马推荐</h2>
+<p>推荐 PhotoCraft、Strata、ponytail：分别代表「替代付费软件」「降低硬件门槛」「降低 AI 使用成本」三种价值。</p>
+<ol>
+<li><strong>PhotoCraft（创新度最高）</strong>：9 月 30 日才创建，3 周拿到约 7.1 万 Star，是本月增长最快的可信项目。它不是简单的修图工具，而是直接对标 Photoshop，能打开和编辑真实的分层 PSD 文件，还能通过 CLI 和 MCP 让 AI 操作。Apache-2.0 协议，可商用。风险：项目很新，并且最近 7 天增长比前一周下降 78%，稳定性和兼容性还待验证。</li>
+<li><strong>Strata（落地价值最高）</strong>：把 125B 参数的 MoE 模型带到一台有 12–24 GB 显存的普通 PC 上，并提供 OpenAI / Anthropic 兼容的本地接口。对在意隐私的个人和小团队，这意味着不用买云端 API 也能接编程 Agent。MIT 协议，10 月 20 日刚发布 v0.2.1。</li>
+<li><strong>ponytail（最容易马上见效）</strong>：只是一个技能插件，装上就能约束 AI 少写代码；作者的测试称代码量减少约 54%、成本降低约 20%。最近 7 天增长几乎没有下滑（仅 -2%），热度比大部分项目更持久。</li>
+</ol>
+<p>mattpocock/skills 和 Orca 也很值得关注，但它们在 10 月之前已经是大热项目（分别约 30 万和 9.6 万 Star），算不上「黑马」。</p>
+<h1 id="小红书笔记-每篇-3-张图-标题-正文-标签">小红书笔记（每篇：3 张图 → 标题 → 正文 → 标签）</h1>
+<article class="note"><h2 id="1-photocraft">1. PhotoCraft</h2>
+<div class="gallery"><figure><a href="assets/2026-10-22/01-1.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/01-1.png" alt="PhotoCraft 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-10-22/01-2.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/01-2.png" alt="PhotoCraft 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-10-22/01-3.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/01-3.png" alt="PhotoCraft 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：Photoshop 订阅太贵？这个开源修图软件能直接打开 PSD</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：告别 PS 订阅！开源版 Photoshop 三周涨了 7 万星！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：GitHub 神仙项目｜白嫖一个支持图层 + 蒙版 + PSD 的修图软件</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">偶尔修个图，就得一直交 Photoshop 订阅费…
+换了免费软件，同事发来的 PSD 又打不开😭
+
+🚀 PhotoCraft：用 Rust 从零写的开源版 Photoshop
+9 月 30 日才发布，10 月已涨 7 万+ Star
+
+💡 它能干嘛
+• 图层、蒙版、调整图层，实时预览
+• 图层样式、文字、矢量、画笔
+• 能打开和编辑真实的分层 PSD 文件
+🔥 还能用命令行或 MCP 让 AI 帮你修图
+
+👀 谁适合用
+✅ 偶尔修图、不想为此交订阅的打工人
+✅ 要打开别人发来的 PSD 的运营 / 产品
+✅ 想让 AI 批量处理图片的开发者
+
+🛠 怎么装
+GitHub 搜 storytold/photocraft
+桌面应用，按仓库 README 下载安装
+⚠️ 项目很新，重要文件先备份再编辑
+Apache-2.0 协议，可商用
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #Photoshop替代 #修图软件 #设计师必备 #白嫖软件 #打工人必备</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="2-howtolivebetter">2. HowToLiveBetter</h2>
+<div class="gallery"><figure><a href="assets/2026-10-22/02-1.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/02-1.png" alt="HowToLiveBetter 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-10-22/02-2.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/02-2.png" alt="HowToLiveBetter 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-10-22/02-3.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/02-3.png" alt="HowToLiveBetter 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：网上的养生和理财建议真假难辨？这份指南每条都标了证据等级</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：强烈推荐！GitHub 上 6 万+ Star 的「怎么活得更好」指南！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：白嫖 498 条有出处的生活建议｜健康、理财、维权、求职全覆盖</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">买保健品、做体检、被裁员维权…
+网上说法一大堆，却不知道哪条有依据🤯
+
+🚀 HowToLiveBetter：有证据支撑的生活指南
+10 月新增 3.5 万+ Star，总数超 6 万
+
+💡 核心亮点
+• 498 条建议：长寿、急救、理财、法律、求职、家庭、移民
+• 每条都写清成本、收益、证据等级
+• 附上原始出处，可以自己去查
+🔥 告诉你哪些体检和保健品「不值得买」
+
+👀 谁适合看
+✅ 想按证据养成好习惯的人
+✅ 遇到裁员、欠薪、工伤不知道怎么办的打工人
+✅ 做生活类内容、需要可靠素材的博主
+
+🛠 怎么看
+GitHub 搜 eternity4719/HowToLiveBetter
+不用安装，打开仓库就能读
+⚠️ 内容仅供参考，健康和法律问题请咨询专业人士
+CC-BY-4.0 协议，转载请署名
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源 #生活指南 #自我提升 #打工人维权 #理财入门 #干货分享</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="3-artcraft">3. ArtCraft</h2>
+<div class="gallery"><figure><a href="assets/2026-10-22/03-1.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/03-1.png" alt="ArtCraft 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-10-22/03-2.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/03-2.png" alt="ArtCraft 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-10-22/03-3.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/03-3.png" alt="ArtCraft 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：AI 生图总是构图乱、换场景就变脸？先搭 3D 场景再生成就稳了</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：终于等到了！开源的 AI 绘图 + 视频创作桌面软件，一个月 3 万星！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：白嫖一个 AI 创作 IDE｜3D 搭景、人物迁移、图生视频一站搞定</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">用 AI 生图，提示词改了 20 遍，
+人物站位还是不对，换个背景脸又变了😵‍💫
+
+🚀 ArtCraft：给 AI 创作用的桌面 IDE
+10 月新增 3.3 万+ Star
+
+💡 它怎么做
+• 先用 3D 素材搭好场景和镜头，再生成画面
+• 把人物搬到新背景，保持姿势和长相
+• 选一个视频模型，把图片变成视频
+🔥 2D 构图、3D 搭景、模型选择都在一个软件里
+
+👀 谁适合用
+✅ 做 AI 漫剧、分镜、短片的创作者
+✅ 需要人物一致性的插画师 / 设计师
+✅ 对 AI 生图「抽卡」受够了的人
+
+🛠 怎么装
+GitHub 搜 storytold/artcraft
+桌面应用，按仓库 README 下载安装
+⚠️ 生成用的是你选的模型，模型本身可能收费
+Apache-2.0 协议
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #AI绘画 #AI视频 #AI漫剧 #设计工具 #AI效率工具</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="4-voicestudio">4. VoiceStudio</h2>
+<div class="gallery"><figure><a href="assets/2026-10-22/04-1.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/04-1.png" alt="VoiceStudio 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-10-22/04-2.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/04-2.png" alt="VoiceStudio 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-10-22/04-3.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/04-3.png" alt="VoiceStudio 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：配音按字收费太肉疼？这个本地克隆声音工具一分钱不花</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：告别 ElevenLabs！开源平替连续霏榜，已破 6.9 万星！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：GitHub 神仙项目｜白嫖声音克隆 + 视频配音 + 有声书，646 种语言</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">做个口播视频想配个英文版，结果配音工具按字符收费，一条视频就快超额度了😭
+自己的声音素材还得传到别人服务器上，总觉得不踏实。
+
+🚀 VoiceStudio：本地运行的开源 ElevenLabs 替代
+10 月又新增 3.1 万 Star，总数近 7 万
+
+💡 它能干嘛
+• 声音克隆：录一段就能复刻你的音色
+• 声音设计：没有素材也能“捏”一个新声音
+• 视频配音：按时间轴对齐的多语言配音
+• 听写 + 转录：会议录音秒变文字
+• 有声书：一本电子书直接生成音频
+🔥 支持 646 种语言，全程本地跑，素材不出电脑
+
+👀 谁适合用
+✅ 自媒体 / 短视频博主：多语言版本一键配
+✅ 做课程 / 有声书的人：省下录音棚
+✅ 在意隐私的打工人：会议录音不用上传
+
+🛠 怎么装
+GitHub 搜 debpalash/VoiceStudio
+桌面应用，Mac / Windows / Linux 都有安装包
+也支持一行命令安装，小白也能上手
+⚠️ 模型要下载到本地，电脑配置越高越流畅
+⚠️ AGPL 开源协议，个人用随便，商用先看清协议
+克隆他人声音请先取得本人同意哦～
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #AI配音 #声音克隆 #自媒体工具 #AI效率工具 #视频剪辑 #打工人必备</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="5-mattpocock-skills">5. mattpocock/skills</h2>
+<div class="gallery"><figure><a href="assets/2026-10-22/05-1.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/05-1.png" alt="mattpocock/skills 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-10-22/05-2.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/05-2.png" alt="mattpocock/skills 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-10-22/05-3.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/05-3.png" alt="mattpocock/skills 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：AI 没问清需求就开写？一个技能让它先把你问明白</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：30 万星！TypeScript 大神 Matt Pocock 的 AI 编程技能包来了！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：开源免费｜给 Claude Code / Codex 装上「先问再写、先测再写」的好习惯</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">跟 AI 说「加个导出功能」，
+它一口气写完全套，结果和你想的完全不是一回事😑
+
+🚀 mattpocock/skills
+TypeScript 圈知名博主 Matt Pocock 的开源技能集
+总 Star 约 30 万，10 月又涨 2.8 万
+
+💡 小而可组合的技能
+• /grill-me：动手前先把你问清楚
+• /grill-with-docs：生成 CONTEXT.md，建立项目共同词汇
+• /tdd：先写失败的测试，再写实现
+🔥 适用于 Claude Code、Codex 等编程 Agent
+
+👀 谁适合用
+✅ 天天用 AI 写代码、常被「自作主张」坑的程序员
+✅ 想推行 TDD 的团队
+✅ 想学「怎么写好一个技能」的人，可以当范文看
+
+🛠 怎么装
+GitHub 搜 mattpocock/skills
+按 README 把技能放进你的 Agent 技能目录
+装好后在对话里输入 /grill-me 就能用
+MIT 协议
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #AI编程 #ClaudeCode #程序员干货 #TDD #软件工程</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="6-strata">6. Strata</h2>
+<div class="gallery"><figure><a href="assets/2026-10-22/06-1.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/06-1.png" alt="Strata 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-10-22/06-2.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/06-2.png" alt="Strata 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-10-22/06-3.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/06-3.png" alt="Strata 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：不想买云端 API？一台游戏本级别的电脑就能跑 1250 亿参数大模型</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：离谱！125B 大模型在家用 PC 上跑起来了，一键安装！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：本地部署神器｜开源推理引擎，自带 OpenAI 兼容接口</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">想用大模型处理公司文档，又不敢传到云端；
+想本地跑，一查配置要好几张专业显卡…😮‍💨
+
+🚀 Strata：在普通 PC 上跑 125B MoE 大模型
+9 月 24 日创建，10 月新增 2.7 万 Star
+
+💡 核心亮点
+• C++ 本地推理引擎，跑 Qwen3.8-Flash-Next（125B MoE）
+• 参考配置：一张 12–24 GB 显存的 NVIDIA 显卡 + 64 GB 内存
+• 本地提供 OpenAI / Anthropic 兼容接口
+• 支持图片输入：截图、扫描件都能读
+🔥 Windows / Linux 一键安装
+
+👀 谁适合用
+✅ 对数据隐私敏感、不想用云端的人
+✅ 想给编程 Agent 接一个本地模型的开发者
+✅ 手里有游戏显卡、想玩大模型的人
+
+🛠 怎么装
+GitHub 搜 Niko1221/Strata
+按 README 的一键安装说明操作（Windows / Linux）
+装好后在 localhost 调用接口
+⚠️ 先确认显存和内存够用，模型文件很大
+MIT 协议
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #本地部署 #大模型 #私有化部署 #程序员干货 #AI效率工具</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="7-ponytail">7. ponytail</h2>
+<div class="gallery"><figure><a href="assets/2026-10-22/07-1.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/07-1.png" alt="ponytail 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-10-22/07-2.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/07-2.png" alt="ponytail 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-10-22/07-3.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/07-3.png" alt="ponytail 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：AI 写代码总是过度设计？装上这个技能，代码量直接省一半</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：强烈推荐！让 AI「偷懒」的神器，16 万星还在涨！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：开源免费｜给 AI 编程助手省 token 的技能，作者实测成本降 20%</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">让 AI 改一个小 bug，
+它新建了 3 个类、抽了 2 层接口、顺手重构了半个项目🫠
+
+🚀 ponytail：让 AI 只写必要的代码
+总 Star 约 16 万，10 月新增 2.4 万
+
+💡 「偷懒阶梯」
+① 不需要就不写（YAGNI）
+② 能复用就复用
+③ 能用标准库就不自己写
+④ 能用平台原生功能就不加依赖
+🔥 作者实测：代码量约 -54%，成本约 -20%
+🔥 /ponytail-review 一键检查 AI 改动里的多余代码
+
+👀 谁适合用
+✅ 用 Claude Code、Codex、Copilot CLI、OpenCode 的程序员
+✅ 嫌 AI 改动太大、Review 不过来的人
+✅ 在意 token 账单的团队
+
+🛠 怎么装
+GitHub 搜 DietrichGebert/ponytail
+Claude Code 用户作为插件安装，其他 Agent 按 README 配置
+MIT 协议
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #AI编程 #ClaudeCode #程序员干货 #省钱技巧 #AI效率工具</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="8-cleanyourtv">8. cleanyourtv</h2>
+<div class="gallery"><figure><a href="assets/2026-10-22/08-1.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/08-1.png" alt="cleanyourtv 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-10-22/08-2.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/08-2.png" alt="cleanyourtv 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-10-22/08-3.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/08-3.png" alt="cleanyourtv 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：智能电视开机广告太烦？一套脚本清掉预装应用，老电视也变流畅</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：告别电视广告！一周涨了 2 万星的电视「瘦身」神器！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：开源免费｜Android TV 去广告 + 换极简桌面，还能一键还原</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">一开电视先看 15 秒广告，
+首页全是推荐，遥控器按一下卡三秒…😤
+
+🚀 cleanyourtv：给 Android TV 瘦身
+10 月 17 日才发布，已经 2.3 万+ Star
+
+💡 它做了什么
+• 通过 Wi-Fi ADB 禁用预装应用，去掉广告
+• 换上一个类似 Apple TV 的极简桌面
+• 作者在 1 GB 内存的电视上也跑通了
+🔥 自带 restore.sh，一键恢复原来的桌面和应用
+
+👀 谁适合用
+✅ 家里 Android / Google TV 广告多、变卡的人
+✅ 给父母调电视、想要简单桌面的子女
+✅ 喜欢折腾数码的人
+
+🛠 怎么用
+GitHub 搜 Gathin23/cleanyourtv
+需要一台电脑，电视打开开发者模式和网络调试
+按 README 运行脚本
+⚠️ 有一定动手门槛，禁用系统应用前先看清楚
+⚠️ 仓库暂未标注开源协议
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #智能电视 #电视去广告 #数码折腾 #实用工具 #生活小技巧</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="9-orca">9. Orca</h2>
+<div class="gallery"><figure><a href="assets/2026-10-22/09-1.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/09-1.png" alt="Orca 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-10-22/09-2.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/09-2.png" alt="Orca 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-10-22/09-3.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/09-3.png" alt="Orca 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：一次只能让一个 AI 写代码太慢？同时派 5 个互不干扰</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：一个人带一支 AI 编程队！近 10 万星的多 Agent 工作台！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：开源免费｜并行跑 Claude Code / Codex / OpenCode，还能用手机盯进度</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">开了两个 AI 同时改代码，
+结果一个把另一个的改动覆盖了，分支乱成一团🤯
+
+🚀 Orca：并行运行多个编程 Agent 的工作台
+总 Star 近 10 万，10 月新增 2 万+
+
+💡 核心亮点
+• 每个 Agent 一个独立的 git worktree，互不覆盖
+• 同一个需求发给几个 Agent，对比结果选最好的
+• 手机端看进度、发追问
+• 可以通过 SSH 在远程服务器上跑
+🔥 支持 Claude Code、Codex、OpenCode 等
+
+👀 谁适合用
+✅ 同时推进多个需求的独立开发者
+✅ 想对比不同 Agent 效果的技术团队
+✅ 通勤路上也想盯一眼任务的人
+
+🛠 怎么装
+GitHub 搜 stablyai/orca
+桌面端 + 手机端，按 README 安装
+⚠️ 需要先装好你要用的编程 Agent，模型费用另计
+MIT 协议
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #AI编程 #AIAgent #ClaudeCode #程序员干货 #独立开发</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="10-deepinfer">10. DeepInfer</h2>
+<div class="gallery"><figure><a href="assets/2026-10-22/10-1.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/10-1.png" alt="DeepInfer 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-10-22/10-2.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/10-2.png" alt="DeepInfer 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-10-22/10-3.png" target="_blank" rel="noopener"><img src="assets/2026-10-22/10-3.png" alt="DeepInfer 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：大模型批量推理又慢又贵？DeepSeek 把自家的推理框架开源了</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：DeepSeek 又开源了！官方推理框架上线几天就破万星！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：大厂同款白嫖｜DeepSeek 官方离线推理框架，结构化输出 + 结果可复现</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">要用大模型处理几十万条数据，
+自己调并行、调算子调到头秃，输出格式还时不时乱掉…🥲
+
+🚀 DeepInfer：DeepSeek 官方的大规模离线推理框架
+10 月 16 日创建，很快就拿到上万 Star
+
+💡 核心亮点
+• 官方优化的算子，MoE 和注意力并行
+• 可以用 JSON Schema 或语法约束输出格式
+• 批次无关模式：换了批量大小，结果也一致
+🔥 面向 DeepSeek-V4.1-Flash 的多卡集群推理
+
+👀 谁适合用
+✅ 做大模型推理服务的算法 / 平台工程师
+✅ 要批量生成、标注数据的团队
+✅ 想学习大厂推理优化实现的同学
+
+🛠 怎么装
+GitHub 搜 deepseek-ai/DeepInfer
+Python 项目，按 README 安装
+⚠️ 这是机房级工具：需要 NVIDIA SM100 或华为昇腾 950 等数据中心硬件，个人电脑跑不了
+Apache-2.0 协议
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源 #DeepSeek #大模型 #AI推理 #程序员干货 #人工智能</span><button class="copy small" type="button">复制标签</button></p>
+</article><h2 id="数据来源">数据来源</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://gitnova.dev/en/month/2026-10">GitNova · 2026 年 10 月 Star 增长榜</a>：排名与 10 月新增 Star，2026-10-22 抓取</li>
+<li>GitNova 项目详情页：Fork、创建时间、最近推送、协议、功能摘要 — <a target="_blank" rel="noopener" href="https://gitnova.dev/en/r/storytold/photocraft">PhotoCraft</a> · <a target="_blank" rel="noopener" href="https://gitnova.dev/en/r/eternity4719/HowToLiveBetter">HowToLiveBetter</a> · <a target="_blank" rel="noopener" href="https://gitnova.dev/en/r/storytold/artcraft">ArtCraft</a> · <a target="_blank" rel="noopener" href="https://gitnova.dev/en/r/debpalash/VoiceStudio">VoiceStudio</a> · <a target="_blank" rel="noopener" href="https://gitnova.dev/en/r/mattpocock/skills">mattpocock/skills</a> · <a target="_blank" rel="noopener" href="https://gitnova.dev/en/r/Niko1221/Strata">Strata</a> · <a target="_blank" rel="noopener" href="https://gitnova.dev/en/r/DietrichGebert/ponytail">ponytail</a> · <a target="_blank" rel="noopener" href="https://gitnova.dev/en/r/Gathin23/cleanyourtv">cleanyourtv</a> · <a target="_blank" rel="noopener" href="https://gitnova.dev/en/r/stablyai/orca">Orca</a> · <a target="_blank" rel="noopener" href="https://gitnova.dev/en/r/deepseek-ai/DeepInfer">DeepInfer</a></li>
+<li>被排除项目的详情页：<a target="_blank" rel="noopener" href="https://gitnova.dev/en/r/morluto/rea">morluto/rea</a> · <a target="_blank" rel="noopener" href="https://gitnova.dev/en/r/boykopovar/AnyPS5">AnyPS5</a> · <a target="_blank" rel="noopener" href="https://gitnova.dev/en/r/Ebony-Vinyl/dsh-our-free-model">dsh-our-free-model</a></li>
+<li><a target="_blank" rel="noopener" href="https://wangchujiang.com/github-rank/trending-monthly.html">GitHub Trending 月榜镜像</a>：10 月 15 日生成，用于对照 GitHub 官方榜单</li>
+</ul>
+<p>本次未能直接读取 GitHub 仓库页面，安装说明只写了已知信息。发布前请到各仓库 README 核对安装方式和最新 Star 数。</p></main>
+</div>
+<footer>数据为抓取当日快照，发布前请到各项目 GitHub 仓库核对 Star 数与安装方式。· <a href="https://github.com/ai001001/GitHub-Top10-XiaoHongShu" target="_blank" rel="noopener">源码与生成脚本</a></footer>
+<script>
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('.copy'); if(!b) return;
+  let t='';
+  if(b.closest('.code')) t=b.closest('.code').querySelector('code').innerText;
+  else if(b.closest('li')) t=b.closest('li').querySelector('span').innerText.replace(/^[ABC] [^：]*：/,'');
+  else if(b.closest('.tags')) t=b.closest('.tags').querySelector('.tagtext').innerText;
+  try{await navigator.clipboard.writeText(t.trim());}catch(_){const a=document.createElement('textarea');a.value=t.trim();document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}
+  const o=b.textContent;b.textContent='已复制';b.classList.add('done');setTimeout(()=>{b.textContent=o;b.classList.remove('done')},1400);
+});
+</script>
+</body>
+</html>

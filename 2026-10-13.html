@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub 月度热门 Top 10 分析与小红书文案</title>
+<meta name="description" content="GitHub 热门 Top 10 开源项目分析，以及每个项目可直接发布的小红书笔记（标题、正文、标签、3 张配图）。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f4ee;--panel:#fffdf9;--ink:#1a1b1f;--muted:#6b6862;--line:#e6dfd3;--acc:#e8453c;--acc-ink:#fff;--soft:#f1ebe1;--code:#16181d;--code-ink:#e9e6df}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111318;--panel:#181b21;--ink:#ecebe7;--muted:#9b9a94;--line:#2a2e36;--acc:#ff6b5e;--acc-ink:#111;--soft:#1f232a;--code:#0c0e12;--code-ink:#e9e6df}}
+:root[data-theme="dark"]{--bg:#111318;--panel:#181b21;--ink:#ecebe7;--muted:#9b9a94;--line:#2a2e36;--acc:#ff6b5e;--acc-ink:#111;--soft:#1f232a;--code:#0c0e12;--code-ink:#e9e6df}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{white-space:nowrap;font-weight:900;letter-spacing:.5px;margin-right:auto;color:var(--ink);text-decoration:none}
+.brand b{color:var(--acc)}
+.ed{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.ed.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gh{font-size:14px;color:var(--muted);text-decoration:none}
+.hero{max-width:1240px;margin:0 auto;padding:56px 16px 24px}
+.kick{display:inline-block;font:600 13px "JetBrains Mono",monospace;color:var(--acc);letter-spacing:1px;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,5vw,56px);line-height:1.15;margin:10px 0 14px;font-weight:900;letter-spacing:-.5px}
+.meta{color:var(--muted);font-size:15px}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:var(--acc);color:var(--acc-ink);text-decoration:none;font-weight:700;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto;padding:8px 16px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}
+nav.toc{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;font-size:14px;border-left:2px solid var(--line);padding-left:14px}
+nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:4px 0}
+nav.toc a:hover{color:var(--acc)}
+nav.toc a.l1{color:var(--ink);font-weight:700;margin-top:12px}
+main{min-width:0}
+main h1{font-size:28px;margin:48px 0 8px;padding-top:8px;border-top:3px solid var(--ink)}
+main h2{font-size:22px;margin:40px 0 10px}
+main p,main li{max-width:72ch}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:nth-child(1){white-space:nowrap}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;margin:28px 0}
+.note h2{margin-top:0;font-size:24px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 20px}
+.gallery figure{margin:0;position:relative}
+.gallery img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block;background:var(--soft)}
+.gallery figcaption{position:absolute;top:8px;left:8px;font:600 12px "JetBrains Mono",monospace;background:rgba(0,0,0,.55);color:#fff;padding:2px 8px;border-radius:999px}
+ul.titles{list-style:none;padding:0;margin:8px 0 16px}
+ul.titles li{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;max-width:none}
+.code{position:relative;margin:12px 0 16px}
+pre{background:var(--code);color:var(--code-ink);border-radius:14px;padding:20px;overflow:auto;font:14px/1.75 "Noto Sans SC","JetBrains Mono",monospace;white-space:pre-wrap;margin:0}
+code{font-family:inherit}
+.copy{border:0;cursor:pointer;font:700 13px "Noto Sans SC",sans-serif;border-radius:10px;padding:8px 12px;background:var(--acc);color:var(--acc-ink);flex:none}
+.code .copy{position:absolute;top:10px;right:10px}
+.copy.small{padding:4px 10px;font-size:12px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.copy.done{background:#2f9e44;color:#fff;border-color:#2f9e44}
+p.tags{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:none}
+.tagtext{color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center;padding:28px 16px}
+@media (max-width:900px){.bar{gap:8px}.brand{font-size:15px}.ed{font-size:12px;padding:4px 10px}.gh{display:none}.hm{display:none}.hero{padding-top:32px}.wrap{grid-template-columns:1fr}nav.toc{display:none}.note{padding:16px}.gallery{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory}.gallery figure{scroll-snap-align:start}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar"><a class="brand" href="index.html"><span class="hm">GitHub </span>Top10 <b>×</b> 小红书</a><a class="ed" href="index.html">10 月 22 日版</a><a class="ed on" href="2026-10-13.html">10 月 13 日版</a><a class="gh" href="https://github.com/ai001001/GitHub-Top10-XiaoHongShu" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div></header>
+<section class="hero">
+<span class="kick">10 月 13 日版 · 2026-10-13</span>
+<h1>GitHub 月度热门 Top 10 分析与小红书文案</h1>
+<div class="meta">数据来源：GitHub 官方 Trending 月榜（近 30 天）。每篇笔记 3 张配图（1080×1440），标题、正文、标签都可以一键复制。</div>
+<div class="dl"><a class="btn" href="downloads/images-2026-10-13.zip" download>下载 30 张配图（zip）</a><a class="btn ghost" href="downloads/report-2026-10-13.docx" download>下载 Word 报告</a><a class="btn ghost" href="https://github.com/ai001001/GitHub-Top10-XiaoHongShu/blob/main/PROMPT.md" target="_blank" rel="noopener">可复用提示词 ↗</a></div>
+</section>
+<div class="wrap">
+<nav class="toc" aria-label="目录"><a class="l1" href="#第一部分-热门项目分析报告">第一部分：热门项目分析报告</a><a class="l2" href="#top-10-榜单">Top 10 榜单</a><a class="l2" href="#技术领域分类">技术领域分类</a><a class="l2" href="#技术趋势">技术趋势</a><a class="l2" href="#痛点解决">痛点解决</a><a class="l2" href="#潜力黑马推荐">潜力黑马推荐</a><a class="l1" href="#第二部分-小红书爆款笔记方案">第二部分：小红书爆款笔记方案</a><a class="l2" href="#1-voicestudio">1. VoiceStudio</a><a class="l2" href="#2-hindsight">2. Hindsight</a><a class="l2" href="#3-opencodereview">3. OpenCodeReview</a><a class="l2" href="#4-ecc">4. ECC</a><a class="l2" href="#5-paperclip">5. Paperclip</a><a class="l2" href="#6-ai-engineering-from-scratch">6. AI Engineering from Scratch</a><a class="l2" href="#7-colibri">7. colibri</a><a class="l2" href="#8-hyperframes">8. HyperFrames</a><a class="l2" href="#9-agent-skills">9. Agent Skills</a><a class="l2" href="#10-weknora">10. WeKnora</a><a class="l2" href="#数据来源">数据来源</a></nav>
+<main>
+<p>过去 30 天 GitHub 最热的 10 个项目全部和 AI 相关，其中 6 个直接围绕 AI Agent（记忆、编排、技能、代码审查）。榜单按 GitHub Trending 月榜的「本月新增 Star」排序，数据抓取于 2026-10-13 UTC。</p>
+<h1 id="第一部分-热门项目分析报告">第一部分：热门项目分析报告</h1>
+<h2 id="top-10-榜单">Top 10 榜单</h2>
+<p>VoiceStudio 以本月新增 37,110 Star 位居第一，第 10 名 WeKnora 也有 11,159。10 个项目最近一次推送都在 10 月 10–13 日之间，全部在活跃维护。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>排名</th>
+<th>项目</th>
+<th>语言</th>
+<th>本月新增 Star</th>
+<th>总 Star</th>
+<th>Fork</th>
+<th>最近推送</th>
+<th>一句话核心功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/debpalash/VoiceStudio">debpalash/VoiceStudio</a></td>
+<td>Python</td>
+<td>37,110</td>
+<td>62,055</td>
+<td>6,932</td>
+<td>10-13</td>
+<td>本地运行的开源 ElevenLabs 替代：声音克隆、视频配音、语音转写、有声书，支持 646 种语言</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/vectorize-io/hindsight">vectorize-io/hindsight</a></td>
+<td>Python</td>
+<td>25,557</td>
+<td>49,118</td>
+<td>6,024</td>
+<td>10-13</td>
+<td>给 AI Agent 用的长期记忆系统，让 Agent 记住并从历史交互中学习</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/alibaba/open-code-review">alibaba/open-code-review</a></td>
+<td>Go</td>
+<td>24,317</td>
+<td>46,809</td>
+<td>3,401</td>
+<td>10-13</td>
+<td>阿里开源的代码审查工具：确定性规则流水线 + LLM Agent，给出行级评论</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/affaan-m/ECC">affaan-m/ECC</a></td>
+<td>JavaScript</td>
+<td>22,583</td>
+<td>278,355</td>
+<td>41,469</td>
+<td>10-12</td>
+<td>AI 编程助手的「性能优化套件」：技能、记忆、安全规则，适配 Claude Code、Codex、Cursor 等</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/paperclipai/paperclip">paperclipai/paperclip</a></td>
+<td>TypeScript</td>
+<td>20,601</td>
+<td>101,392</td>
+<td>17,025</td>
+<td>10-13</td>
+<td>管理工作中多个 AI Agent 的开源应用：派任务、审批、权限与回滚</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch">rohitg00/ai-engineering-from-scratch</a></td>
+<td>Python</td>
+<td>13,880</td>
+<td>68,500</td>
+<td>11,988</td>
+<td>10-13</td>
+<td>免费 AI 工程课：20 个阶段、528 节课，从零实现模型、检索与 Agent</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/JustVugg/colibri">JustVugg/colibri</a></td>
+<td>C</td>
+<td>13,470</td>
+<td>41,679</td>
+<td>4,608</td>
+<td>10-13</td>
+<td>纯 C、零依赖的推理引擎，把 MoE 专家从磁盘流式读入，在普通电脑上跑超大模型</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes">heygen-com/hyperframes</a></td>
+<td>TypeScript</td>
+<td>12,662</td>
+<td>62,382</td>
+<td>5,589</td>
+<td>10-13</td>
+<td>写 HTML 就能渲染成 MP4 视频的框架，专为 AI Agent 设计</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/addyosmani/agent-skills">addyosmani/agent-skills</a></td>
+<td>JavaScript</td>
+<td>12,396</td>
+<td>106,031</td>
+<td>11,059</td>
+<td>10-10</td>
+<td>25 个生产级工程技能，让 AI 编程 Agent 按资深工程师的流程干活</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/Tencent/WeKnora">Tencent/WeKnora</a></td>
+<td>Go</td>
+<td>11,159</td>
+<td>33,720</td>
+<td>4,488</td>
+<td>10-13</td>
+<td>腾讯开源的企业知识库：RAG 问答 + 推理 Agent + 自维护 Wiki</td>
+</tr>
+</tbody>
+</table></div>
+<p>口径说明：这是 Trending 月榜前 22 名里按「本月新增 Star」重排的前 10。月榜本身的显示顺序不完全按新增 Star，故未直接采用。上榜但未入选的有 Anthropic 的 claude-code、knowledge-work-plugins、financial-services 与 NSA 的 Ghidra 等。「最近推送」为 2026 年日期（UTC）。</p>
+<h2 id="技术领域分类">技术领域分类</h2>
+<p>AI Agent 相关的两类合计 6 个项目、本月新增约 11.7 万 Star，占 Top 10 总新增（约 19.4 万）的一半以上。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>领域</th>
+<th>项目</th>
+<th>本月新增 Star 合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI Agent 基础设施（记忆 / 编排 / 知识库）</td>
+<td>Hindsight、Paperclip、WeKnora</td>
+<td>57,317</td>
+</tr>
+<tr>
+<td>AI 编程与开发工具</td>
+<td>OpenCodeReview、ECC、Agent Skills</td>
+<td>59,296</td>
+</tr>
+<tr>
+<td>AI 多媒体与内容生产</td>
+<td>VoiceStudio、HyperFrames</td>
+<td>49,772</td>
+</tr>
+<tr>
+<td>本地部署 / 轻量级推理</td>
+<td>colibri</td>
+<td>13,470</td>
+</tr>
+<tr>
+<td>学习资源</td>
+<td>AI Engineering from Scratch</td>
+<td>13,880</td>
+</tr>
+</tbody>
+</table></div>
+<p>本月榜单里没有纯前端框架、传统运维或数据分析项目进入前 10；这些方向的热度都被 AI 工具分走了。</p>
+<h2 id="技术趋势">技术趋势</h2>
+<p>大家最关注的是「让 AI Agent 真正能干活」的周边基础设施，而不是模型本身。具体有五个方向：</p>
+<ol>
+<li><strong>Agent 编排与治理</strong>：Paperclip 把多个 Agent 当作「员工」管理，提供任务锁、审批闸门、配置回滚。热点从「怎么做一个 Agent」转向「怎么管一群 Agent」。</li>
+<li><strong>Agent 长期记忆与知识</strong>：Hindsight（记忆）和 WeKnora（RAG + Wiki）解决 Agent 「转头就忘」「不懂公司文档」的问题。</li>
+<li><strong>Skills / 插件生态与 MCP 集成</strong>：ECC、Agent Skills、HyperFrames、AI Engineering from Scratch 都通过 <code>npx skills add</code> 或 Claude Code 插件市场分发；Hindsight、WeKnora 提供 MCP 接入。「给 Agent 装技能包」已成为新的分发方式。</li>
+<li><strong>本地部署与轻量推理</strong>：colibri 用磁盘流式加载 MoE 专家，无需 GPU 跑超大模型；VoiceStudio 把付费语音服务搬到本地。隐私和省钱是两大动机。</li>
+<li><strong>AI 编程的质量门禁</strong>：OpenCodeReview 和 Agent Skills 都在给 AI 写的代码加审查、测试、安全规则，对应「AI 代码产量暴增、人工审不过来」。</li>
+</ol>
+<h2 id="痛点解决">痛点解决</h2>
+<p>这批项目主要解决三类痛点：付费 SaaS 太贵、AI 助手不可控、硬件门槛太高。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>对应项目</th>
+<th>怎么解决</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语音克隆 / 配音按字符付费，素材要上传云端</td>
+<td>VoiceStudio</td>
+<td>全本地运行，桌面应用一键安装</td>
+</tr>
+<tr>
+<td>Agent 没有长期记忆，每次重新交代背景</td>
+<td>Hindsight</td>
+<td>retain / recall / reflect 三个操作管理记忆，Docker 一行启动</td>
+</tr>
+<tr>
+<td>人工 Code Review 跟不上 AI 写代码的速度，纯 LLM 审查又误报多</td>
+<td>OpenCodeReview</td>
+<td>规则流水线养底 + LLM 补充，内置空指针、线程安全、XSS、SQL 注入规则</td>
+</tr>
+<tr>
+<td>AI 编程助手「开箱即用」但不够专业、不够安全</td>
+<td>ECC、Agent Skills</td>
+<td>把资深工程师的流程（写 spec、TDD、审查、上线）封装成可安装的技能</td>
+</tr>
+<tr>
+<td>多个 Agent 同时干活会抢任务、乱改配置</td>
+<td>Paperclip</td>
+<td>任务原子认领、审批闸门、配置版本化可回滚</td>
+</tr>
+<tr>
+<td>想学 AI 工程但资料零散</td>
+<td>AI Engineering from Scratch</td>
+<td>20 阶段体系课，还能装进编程 Agent 当家教</td>
+</tr>
+<tr>
+<td>大模型本地跑不动，买不起显卡</td>
+<td>colibri</td>
+<td>只把常驻部分放内存，专家按需从磁盘读，无 GPU 也能跑</td>
+</tr>
+<tr>
+<td>做视频要学 PR / AE，批量生产难</td>
+<td>HyperFrames</td>
+<td>用 HTML/CSS 动画写视频，确定性渲染 MP4，Agent 可直接产出</td>
+</tr>
+<tr>
+<td>公司文档散落、搜不到、过时无人更新</td>
+<td>WeKnora</td>
+<td>RAG 带引用的问答 + 自动维护的 Wiki 与知识图谱</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="潜力黑马推荐">潜力黑马推荐</h2>
+<p>推荐 colibri、OpenCodeReview、HyperFrames 三个：分别代表技术创新、企业落地、新场景三种价值。</p>
+<ol>
+<li><strong>colibri（技术最新颖）</strong>：创建于 2026 年 7 月，是榜单里最年轻的项目，却已经 4 万+ Star。它利用 MoE 模型每个 token 只用一小部分参数的特点，把专家放在磁盘按需读取，纯 C 实现、零依赖。安装脚本会自动测内存、磁盘、显卡并推荐模型。如果速度可用，它会把「本地跑前沿大模型」的门槛从显卡降到硬盘。风险：磁盘读取会拖慢生成速度，需要实测自己机器的 token/s。</li>
+<li><strong>OpenCodeReview（企业落地价值最高）</strong>：2026 年 5 月开源，宣称在阿里内部规模下验证过。确定性规则 + LLM 的混合架构直接回应了纯 AI 审查误报多的问题；<code>npm install -g</code> 一条命令安装，兼容 OpenAI 与 Anthropic 接口，Apache-2.0 协议，商用友好。任何在用 AI 写代码的团队都能马上接进流程。</li>
+<li><strong>HyperFrames（新场景最有想象力）</strong>：HeyGen 出品，把「写网页」和「做视频」打通。AI 写 HTML 本来就很强，这个框架让 Agent 直接产出数据动画、产品演示、短视频，内容团队和自媒体都用得上。已提供 Claude Code 插件和 Mac / Linux 桌面应用。</li>
+</ol>
+<p>VoiceStudio 单月涨幅最大，但采用 AGPL-3.0 协议，商用或二次分发需要开源衍生代码，所以未列入「落地价值」推荐。</p>
+<h1 id="第二部分-小红书爆款笔记方案">第二部分：小红书爆款笔记方案</h1>
+<p>每个项目开头是 3 张配图（1080×1440，小红书 3:4 竖版），按首图、内页 2、内页 3 的顺序上传，再从下方选一个标题、复制正文和标签即可发布。图片在文档里右键另存，或下载交付的压缩包。</p>
+<article class="note"><h2 id="1-voicestudio">1. VoiceStudio</h2>
+<div class="gallery"><figure><a href="assets/2026-10-13/01-1.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/01-1.png" alt="VoiceStudio 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-10-13/01-2.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/01-2.png" alt="VoiceStudio 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-10-13/01-3.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/01-3.png" alt="VoiceStudio 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：配音按字收费太肉疼？这个本地克隆声音工具一分钱不花</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：告别 ElevenLabs！开源平替终于等到了，一个月涨 3.7 万星！！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：GitHub 神仙项目｜白嫖声音克隆 + 视频配音 + 有声书，646 种语言</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">做个口播视频想配个英文版，结果配音工具按字符收费，一条视频就快超额度了😭
+自己的声音素材还得传到别人服务器上，总觉得不踏实。
+
+🚀 直到发现 GitHub 上的 VoiceStudio
+一个月新增 3.7 万 Star，月榜第一！
+定位很直接：本地运行的开源 ElevenLabs 替代
+
+💡 它能干嘛
+• 声音克隆：录一段就能复刻你的音色
+• 声音设计：没有素材也能“捏”一个新声音
+• 视频配音：按时间轴对齐的多语言配音
+• 听写 + 转录：会议录音秒变文字
+• 有声书：一本电子书直接生成音频
+🔥 支持 646 种语言，全程本地跑，素材不出电脑
+
+👀 谁适合用
+✅ 自媒体 / 短视频博主：多语言版本一键配
+✅ 做课程 / 有声书的人：省下录音棚
+✅ 在意隐私的打工人：会议录音不用上传
+
+🛠 怎么装
+GitHub 搜 debpalash/VoiceStudio
+桌面应用，Mac / Windows / Linux 都有安装包
+也支持一行命令安装，小白也能上手
+⚠️ 模型要下载到本地，电脑配置越高越流畅
+⚠️ AGPL 开源协议，个人用随便，商用先看清协议
+克隆他人声音请先取得本人同意哦～
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #AI配音 #声音克隆 #自媒体工具 #AI效率工具 #视频剪辑 #打工人必备</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="2-hindsight">2. Hindsight</h2>
+<div class="gallery"><figure><a href="assets/2026-10-13/02-1.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/02-1.png" alt="Hindsight 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-10-13/02-2.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/02-2.png" alt="Hindsight 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-10-13/02-3.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/02-3.png" alt="Hindsight 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：AI 助手总是「转头就忘」？给它装个长期记忆，再也不用重复交代</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：终于等到了！会自己学习的 AI 记忆系统，一个月涨 2.5 万星！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：开源免费｜给你的 Agent 装上「大脑海马体」，Docker 一行跑起来</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">和 AI 助手聊了一周的项目背景，新开一个对话——全忘了🫠
+每次都要从「我是谁、我在做什么」开始重新交代，真的会崩溃。
+
+🚀 Hindsight：会学习的 Agent 记忆
+一个月新增 2.5 万 Star，GitHub 月榜第二
+
+💡 核心亮点
+• 三个动作管记忆：记住 retain / 回忆 recall / 反思 reflect
+• 不只是存聊天记录，会自己整理出「观察」和知识页
+• 官方称在 LongMemEval 长期记忆评测上取得 SOTA
+• 支持 25+ 大模型厂商，也能接 Ollama 纯本地跑
+🔥 接入简单：LLM 包装器 2 行代码、也支持 MCP
+
+👀 谁适合用
+✅ 在做 AI 客服 / 陪伴 / 个人助理的开发者
+✅ 想让编程 Agent 记住项目规范的程序员
+✅ 研究 Agent 架构的同学（有论文可读）
+
+🛠 怎么装
+GitHub 搜 vectorize-io/hindsight
+🐳 推荐 Docker 一行启动，自带管理界面
+🐍 也可以 pip install 直接装
+⚠️ 需要配一个大模型的 API Key（或本地 Ollama）
+MIT 协议，商用友好
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #AIAgent #大模型开发 #程序员干货 #AI效率工具 #人工智能</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="3-opencodereview">3. OpenCodeReview</h2>
+<div class="gallery"><figure><a href="assets/2026-10-13/03-1.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/03-1.png" alt="OpenCodeReview 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-10-13/03-2.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/03-2.png" alt="OpenCodeReview 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-10-13/03-3.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/03-3.png" alt="OpenCodeReview 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：Code Review 审到半夜？阿里开源的 AI 审查工具帮你逐行找 Bug</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：强烈推荐！阿里内部在用的代码审查神器开源了，一个月 2.4 万星！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：大厂同款白嫖｜开源 AI Code Review，空指针 / SQL 注入一网打尽</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">现在 AI 一天能写几千行代码，可 Review 还得人一行行看…
+PR 堆成山，上线后才发现空指针，半夜被告警叫醒😵
+
+🚀 阿里开源了 OpenCodeReview
+一个月新增 2.4 万 Star，宣称在阿里级别的代码量上验证过
+
+💡 它不一样在哪
+• 混合架构：确定性规则养底 + LLM Agent 补充
+• 不是空泛点评，而是精确到行的评论
+• 内置多语言规则：空指针、线程安全、XSS、SQL 注入
+• 可审未提交改动、整个分支、单个 commit，也能全文件扫描
+🔥 兼容 OpenAI 和 Anthropic 接口，模型自己选
+
+👀 谁适合用
+✅ 小团队没人专职 Review 的
+✅ 大量用 AI 写代码、想加一道关卡的
+✅ 做安全合规、怕漏洞上线的
+
+🛠 怎么装
+GitHub 搜 alibaba/open-code-review
+📦 npm install -g 一条命令装好
+⌨️ 进项目目录敲 ocr review 就开审
+⚠️ 需要先配一个大模型 API Key，按用量付模型费
+Apache-2.0 协议，可商用
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #程序员干货 #CodeReview #阿里开源 #AI编程 #程序员日常</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="4-ecc">4. ECC</h2>
+<div class="gallery"><figure><a href="assets/2026-10-13/04-1.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/04-1.png" alt="ECC 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-10-13/04-2.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/04-2.png" alt="ECC 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-10-13/04-3.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/04-3.png" alt="ECC 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：AI 编程助手总写出「能跑但不能看」的代码？装上这套增强包立刻不一样</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：27 万星！全网最火的 AI 编程增强包，Claude Code / Cursor 用户必装！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：开源免费｜给 AI 编程助手装上技能 + 记忆 + 安全规则的神仙套件</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">用 AI 写代码最怕什么？
+上一轮刚约定好的规范，下一轮就忘；一不小心还把密钥写进代码里😱
+
+🚀 ECC：AI 编程助手的「性能优化系统」
+总 Star 已破 27 万，这个月又涨了 2.2 万
+
+💡 里面有什么
+• Skills 技能包：把好的工作流程打包给 AI 用
+• Instincts + Memory：让 AI 记住你的习惯和项目规范
+• Security：配套安全扫描，拦住危险操作
+• Research-first：先调研再动手，少走弯路
+🔥 一套配置通吃 Claude Code、Codex、OpenCode、Cursor
+
+👀 谁适合用
+✅ 已经在用 AI 编程工具、想再进一步的程序员
+✅ 在多个 AI 工具间切换、不想重复配置的人
+✅ 对代码安全有要求的团队
+
+🛠 怎么装
+GitHub 搜 affaan-m/ECC
+🧩 Claude Code 用户：按 README 的引导安装或插件命令装好
+📦 其他工具：用官方 npm 包 ecc-universal
+⚠️ 只从官方仓库和官方 npm 包安装，小心山寨
+开源部分 MIT 永久免费，私有仓库的托管版是付费的
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #AI编程 #ClaudeCode #Cursor #程序员干货 #AI效率工具</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="5-paperclip">5. Paperclip</h2>
+<div class="gallery"><figure><a href="assets/2026-10-13/05-1.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/05-1.png" alt="Paperclip 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-10-13/05-2.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/05-2.png" alt="Paperclip 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-10-13/05-3.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/05-3.png" alt="Paperclip 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：同时开 5 个 AI Agent 乱成一锅粥？用它把 AI 当员工管</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：一个人就是一家公司！破 10 万星的 AI 员工管理神器来了！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：开源免费｜给 AI Agent 派活、审批、回滚的管理后台</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">开了好几个 AI Agent 同时干活，结果：
+两个抢同一个任务、一个偷偷改了配置、谁干了什么完全对不上🤯
+
+🚀 Paperclip：管理工作中 AI Agent 的开源应用
+总 Star 破 10 万，这个月又涨 2 万+
+
+💡 把 AI 当「员工」来管
+• 任务原子认领：一个任务只有一个 Agent 能接
+• 工作上下文持久化：任务、评论、文档都留存
+• 审批闸门：关键操作先经你同意
+• 配置有版本记录，改坏了一键回滚
+• 可导出「公司模板」：组织、Agent、技能打包带走
+🔥 可接 Claude Code、Codex、OpenCode 等多种 Agent
+
+👀 谁适合用
+✅ 一人公司 / 独立开发者，想让 AI 分工干活
+✅ 在试多 Agent 协作的技术团队
+✅ 关心 AI 权限与合规的管理者
+
+🛠 怎么装
+GitHub 搜 paperclipai/paperclip
+📦 一条 npx 命令完成初始化，数据存在本地
+🧪 想先试试？有 test-drive 模式，自带一个「CEO Agent」
+⚠️ 需要 Node.js 环境 + 大模型 API Key
+MIT 协议
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #AIAgent #一人公司 #独立开发 #AI效率工具 #程序员干货</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="6-ai-engineering-from-scratch">6. AI Engineering from Scratch</h2>
+<div class="gallery"><figure><a href="assets/2026-10-13/06-1.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/06-1.png" alt="AI Engineering from Scratch 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-10-13/06-2.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/06-2.png" alt="AI Engineering from Scratch 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-10-13/06-3.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/06-3.png" alt="AI Engineering from Scratch 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：想转 AI 工程师不知道从哪学？这套 528 节的免费课直接给你路线</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：强烈推荐！GitHub 上 6.8 万 Star 的 AI 工程全栈课，完全免费！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：白嫖一整套 AI 工程课｜20 阶段从零手搓模型、RAG、Agent</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">想学 AI 工程，收藏夹里堆了 200 个教程，
+今天看 Transformer，明天看 RAG，后天又去研究 Agent……学完还是一头雾水😮‍💨
+
+🚀 AI Engineering from Scratch
+总 Star 6.8 万，这个月新增 1.4 万
+
+💡 这套课好在哪
+• 20 个阶段、528 节课，有完整学习路线
+• 不只看，要动手：从零实现模型内部、检索管线、Agent 运行时
+• 覆盖 Python、TypeScript、Rust、Julia
+• 有互动实验和项目挑战，每个阶段还能小测验
+🔥 黑科技：可以装进 Claude Code / Codex，让编程 AI 当你的家教
+
+👀 谁适合用
+✅ 想转 AI 工程的后端 / 前端程序员
+✅ 计算机专业学生，准备秋招 / 春招
+✅ 会调 API 但想搞懂原理的人
+
+🛠 怎么用
+GitHub 搜 rohitg00/ai-engineering-from-scratch
+🌐 最省事：直接在课程网站上学
+🤖 装成 AI 家教：npx skills add 一条命令
+💻 本地跑实验只需要 Python 3
+MIT 协议，完全免费
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #AI学习 #人工智能入门 #程序员干货 #大模型 #自学编程 #秋招</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="7-colibri">7. colibri</h2>
+<div class="gallery"><figure><a href="assets/2026-10-13/07-1.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/07-1.png" alt="colibri 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-10-13/07-2.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/07-2.png" alt="colibri 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-10-13/07-3.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/07-3.png" alt="colibri 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：没有显卡也想本地跑大模型？这个纯 C 引擎让旧电脑也能试试</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：离谱！数千亿参数的大模型从硬盘里跑，不用显卡！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：本地部署神器｜开源零依赖，用你现有的电脑白嫖前沿 MoE 模型</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">想本地跑个大模型，一查配置：显存至少……算了，钱包不允许😭
+云端 API 又怕数据外泄，卡在中间上不去下不来。
+
+🚀 colibri：小引擎，大模型
+7 月才创建，已经 4 万+ Star，这个月新增 1.3 万
+
+💡 它怎么做到的
+MoE 模型虽然有几千亿参数，
+但每生成一个字只用到一小部分「专家」。
+colibri 只把常驻部分放内存，
+其余专家用到时再从硬盘读。
+
+🔥 硬核亮点
+• 纯 C 编写，零依赖
+• 不需要 GPU，有显卡会自动用上（CUDA / Vulkan）
+• 安装脚本自动测你的内存、硬盘、显卡，推荐能跑的模型
+• 模型下载支持断点续传
+
+👀 谁适合用
+✅ 没有高端显卡、但想玩大模型的人
+✅ 对数据隐私敏感、不想用云端 API 的人
+✅ 对推理引擎底层感兴趣的技术党
+
+🛠 怎么装
+GitHub 搜 JustVugg/colibri
+Linux / macOS：git clone 后运行 ./start-here.sh
+只回答一个问题（选模型），回车就用推荐配置
+⚠️ 模型文件很大，先留好硬盘空间
+⚠️ 从硬盘读会比纯显卡慢，建议用 SSD，适合「能跑起来」而不是「飞快」
+Apache-2.0 协议
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #本地部署 #大模型 #私有化部署 #程序员干货 #AI效率工具</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="8-hyperframes">8. HyperFrames</h2>
+<div class="gallery"><figure><a href="assets/2026-10-13/08-1.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/08-1.png" alt="HyperFrames 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-10-13/08-2.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/08-2.png" alt="HyperFrames 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-10-13/08-3.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/08-3.png" alt="HyperFrames 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：不会 PR 也能做动画视频？写几行 HTML 就直接导出 MP4</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：告别剪辑软件！HeyGen 开源了「写网页就出视频」的神器！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：开源免费｜让 AI 帮你批量做数据动画和产品演示视频</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">老板说：“把这个月的数据做成一个动画视频，明天要。”
+打开 AE 的那一刻，我知道今晚又要通宵了😵‍💫
+
+🚀 HyperFrames：写 HTML，出视频
+HeyGen 开源，总 Star 6.2 万，这个月新增 1.2 万
+
+💡 核心思路
+网页本来就能做动画，
+它把 HTML + CSS + 动画 + 素材稳定地渲染成 MP4。
+同一份代码，每次渲染出来都一样。
+
+🔥 为 AI 而生
+• AI 写 HTML 本来就很强，一句话就能生成一个视频
+• 有 Claude Code 插件，也支持 Cursor、VS Code 等
+• 自带组件库：数据图表、标题动画等
+• 有 Mac / Linux 桌面应用，还有在线 Playground
+
+👀 谁适合用
+✅ 要做数据汇报动画的打工人
+✅ 做产品演示 / 功能介绍视频的产品、市场
+✅ 想批量生产短视频的自媒体
+✅ 会一点前端、不想学剪辑软件的程序员
+
+🛠 怎么装
+GitHub 搜 heygen-com/hyperframes
+🧩 Claude Code 用户：两条插件命令装好
+📦 其他 Agent：npx skills add 一条命令
+🌐 不想装？先去官网 Playground 在线试
+Apache-2.0 协议，可商用
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #AI视频 #视频制作 #数据可视化 #自媒体工具 #前端开发 #AI效率工具</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="9-agent-skills">9. Agent Skills</h2>
+<div class="gallery"><figure><a href="assets/2026-10-13/09-1.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/09-1.png" alt="Agent Skills 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-10-13/09-2.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/09-2.png" alt="Agent Skills 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-10-13/09-3.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/09-3.png" alt="Agent Skills 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：AI 写代码总是上来就干、不写测试？一条命令给它装上资深工程师的习惯</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：前端大神 Addy Osmani 出品！AI 编程技能包破 10 万星！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：开源白嫖｜25 个生产级 AI 编程技能，支持 70+ 种 Agent</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">让 AI 加个功能，它不问需求、不写方案、不写测试，
+一口气改了 20 个文件，然后告诉你「已完成」…😑
+
+🚀 Agent Skills
+前端圈知名工程师 Addy Osmani 的开源项目
+总 Star 破 10 万，这个月新增 1.2 万
+
+💡 把资深工程师的流程打包给 AI
+定义 → 规划 → 开发 → 验证 → 审查 → 上线
+• 9 个斜杠命令：/spec /plan /build /test /review /ship …
+• 25 个技能：TDD、代码审查、需求追问…
+• 「interview-me」技能：让 AI 先一个个问清楚需求再动手
+🔥 支持 Claude Code、Cursor、Codex、Copilot、Cline 等 70+ 种 Agent
+
+👀 谁适合用
+✅ 天天用 AI 编程、但对质量不放心的程序员
+✅ 想给团队统一 AI 工作规范的 Tech Lead
+✅ 刚入行、想顺便学工程化流程的新人
+
+🛠 怎么装
+GitHub 搜 addyosmani/agent-skills
+📦 npx skills add 一条命令装全部，也可以单选某个技能
+🧩 Claude Code 用户可以走插件市场安装
+开箱即用，MIT 协议
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #AI编程 #程序员干货 #ClaudeCode #Cursor #软件工程</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="10-weknora">10. WeKnora</h2>
+<div class="gallery"><figure><a href="assets/2026-10-13/10-1.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/10-1.png" alt="WeKnora 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-10-13/10-2.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/10-2.png" alt="WeKnora 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-10-13/10-3.png" target="_blank" rel="noopener"><img src="assets/2026-10-13/10-3.png" alt="WeKnora 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：公司文档找不到、新人天天问？腾讯开源的知识库自己搭一个</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：腾讯又开源了狠东西！RAG + Agent + 自动 Wiki，一个月涨 1.1 万星！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：大厂同款白嫖｜Docker 一键部署企业 AI 知识库</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">「那个接口文档在哪？」「报销流程怎么走？」
+同一个问题一天被问三遍，文档散在十个地方，一半还过时了😮‍💨
+
+🚀 WeKnora：腾讯开源的 AI 知识库框架
+总 Star 3.4 万，这个月新增 1.1 万
+
+💡 三合一，共用同一个知识库
+• RAG 问答：答案带引用，能核对来源
+• Agent：多步推理，还能调 MCP 工具、用沙箱
+• Wiki：文档自动整理成 Wiki + 知识图谱，支持回滚
+🔥 混合检索 + 多模态解析，支持 Ollama 本地模型和 OpenAI 兼容接口
+🔥 还能接到微信公众号、小程序做问答
+
+👀 谁适合用
+✅ 想给公司搭内部知识库 / 智能客服的 IT
+✅ 做公众号、小程序问答机器人的开发者
+✅ 在研究 RAG 落地的同学
+
+🛠 怎么装
+GitHub 搜 Tencent/WeKnora
+🐳 自部署：git clone 后 docker compose up -d，打开 localhost 跟着引导走
+☁️ 不想自己运维：有腾讯云模板和微信对话开放平台在线版
+⚠️ 需要先装 Docker，模型可用本地或 API
+商用前请先看仓库里的 LICENSE
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #腾讯开源 #知识库 #RAG #AI效率工具 #程序员干货 #打工人必备</span><button class="copy small" type="button">复制标签</button></p>
+</article><h2 id="数据来源">数据来源</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/trending?since=monthly">GitHub Trending 月榜</a>：本月新增 Star、总 Star、Fork、项目描述，2026-10-13 UTC 抓取</li>
+<li>GitHub REST API（<code>/repos/{owner}/{repo}</code> 与 README）：创建时间、最近推送、协议、安装方式</li>
+<li>各项目 README：<a target="_blank" rel="noopener" href="https://github.com/debpalash/VoiceStudio">VoiceStudio</a> · <a target="_blank" rel="noopener" href="https://github.com/vectorize-io/hindsight">Hindsight</a> · <a target="_blank" rel="noopener" href="https://github.com/alibaba/open-code-review">OpenCodeReview</a> · <a target="_blank" rel="noopener" href="https://github.com/affaan-m/ECC">ECC</a> · <a target="_blank" rel="noopener" href="https://github.com/paperclipai/paperclip">Paperclip</a> · <a target="_blank" rel="noopener" href="https://github.com/rohitg00/ai-engineering-from-scratch">AI Engineering from Scratch</a> · <a target="_blank" rel="noopener" href="https://github.com/JustVugg/colibri">colibri</a> · <a target="_blank" rel="noopener" href="https://github.com/heygen-com/hyperframes">HyperFrames</a> · <a target="_blank" rel="noopener" href="https://github.com/addyosmani/agent-skills">Agent Skills</a> · <a target="_blank" rel="noopener" href="https://github.com/Tencent/WeKnora">WeKnora</a></li>
+</ul>
+<p>Trending 数字每天变化，发布笔记前建议再核一次 Star 数。</p></main>
+</div>
+<footer>数据为抓取当日快照，发布前请到各项目 GitHub 仓库核对 Star 数与安装方式。· <a href="https://github.com/ai001001/GitHub-Top10-XiaoHongShu" target="_blank" rel="noopener">源码与生成脚本</a></footer>
+<script>
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('.copy'); if(!b) return;
+  let t='';
+  if(b.closest('.code')) t=b.closest('.code').querySelector('code').innerText;
+  else if(b.closest('li')) t=b.closest('li').querySelector('span').innerText.replace(/^[ABC] [^：]*：/,'');
+  else if(b.closest('.tags')) t=b.closest('.tags').querySelector('.tagtext').innerText;
+  try{await navigator.clipboard.writeText(t.trim());}catch(_){const a=document.createElement('textarea');a.value=t.trim();document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}
+  const o=b.textContent;b.textContent='已复制';b.classList.add('done');setTimeout(()=>{b.textContent=o;b.classList.remove('done')},1400);
+});
+</script>
+</body>
+</html>
