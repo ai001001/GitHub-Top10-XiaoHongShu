@@ -53,3 +53,10 @@ python3 scripts/build_site.py
 2. 把 30 张配图放进 `docs/assets/<日期>/`，命名为 `01-1.png` … `10-3.png`。
 3. 把 Word 报告和配图压缩包放进 `docs/downloads/`。
 4. 在 `scripts/build_site.py` 的 `EDITIONS` 列表最前面加一项，然后运行脚本，提交并推送。
+5. 网站由 `gh-pages` 分支提供，内容就是 `docs/` 目录。推送 main 之后，再运行下面这条命令更新网站：
+
+   ```bash
+   git subtree push --prefix docs origin gh-pages
+   ```
+
+   如果你在仓库 Settings → Pages 里把来源改成了 `main` 分支的 `/docs` 目录，就不需要这一步。
