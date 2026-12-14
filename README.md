@@ -6,6 +6,7 @@ GitHub 热门开源项目 Top 10 的分析报告，加上每个项目一篇可�
 
 | 版本 | 数据来源与口径 | Top 10 |
 | --- | --- | --- |
+| [2026-12-14](reports/2026-12-14.md) | moststarred 近 30 天增长榜（截至 12/13，GitHub star 历史） | Orca、T3 Code、dsh-Go、mattpocock/skills、Modern Web Guidance、Ponytail、Superpowers、ECC、Firecrawl、Strata |
 | [2026-12-13](reports/2026-12-13.md) | GitNova 12 月增长榜（12/1–12/13 上午） | Orca、Sculta、dsh-Go、T3 Code、Strata、FreeHand、awesome-design-md、mattpocock/skills、ICM Architect、Magnitude |
 | [2026-12-12](reports/2026-12-12.md) | GitNova 12 月增长榜（12/1–12/12） | Orca、Sculta、T3 Code、dsh-Go、Strata、FreeHand、awesome-design-md、ICM Architect、mattpocock/skills、Magnitude |
 | [2026-10-22](reports/2026-10-22.md) | GitNova 10 月增长榜（10/1–10/22） | PhotoCraft、HowToLiveBetter、ArtCraft、VoiceStudio、mattpocock/skills、Strata、ponytail、cleanyourtv、Orca、DeepInfer |
@@ -25,6 +26,7 @@ scripts/
   v2.py              10-22 版全部 30 张图的生成脚本（复用前两个脚本的样式）
   build_20261212.py  12-12 版全部 30 张图的生成脚本
   build_20261213.py  12-13 版全部 30 张图的生成脚本
+  build_20261214.py  12-14 版全部 30 张图的生成脚本
   build_site.py      用 editions/ 生成 reports/ 和网站 docs/
 docs/                GitHub Pages 网站
   index.html         最新一期
@@ -47,6 +49,7 @@ python3 render.py && python3 inner.py   # 10-13 版
 python3 v2.py                           # 10-22 版
 python3 build_20261212.py               # 12-12 版
 python3 build_20261213.py               # 12-13 版
+python3 build_20261214.py               # 12-14 版
 cd ..
 
 # 生成网站和 Markdown 报告
