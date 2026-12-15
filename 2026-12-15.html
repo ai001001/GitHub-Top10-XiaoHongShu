@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub 热门 Top 10 分析与小红书文案（12 月 15 日版）</title>
+<meta name="description" content="GitHub 热门 Top 10 开源项目分析，以及每个项目可直接发布的小红书笔记（标题、正文、标签、3 张配图）。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f4ee;--panel:#fffdf9;--ink:#1a1b1f;--muted:#6b6862;--line:#e6dfd3;--acc:#e8453c;--acc-ink:#fff;--soft:#f1ebe1;--code:#16181d;--code-ink:#e9e6df}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111318;--panel:#181b21;--ink:#ecebe7;--muted:#9b9a94;--line:#2a2e36;--acc:#ff6b5e;--acc-ink:#111;--soft:#1f232a;--code:#0c0e12;--code-ink:#e9e6df}}
+:root[data-theme="dark"]{--bg:#111318;--panel:#181b21;--ink:#ecebe7;--muted:#9b9a94;--line:#2a2e36;--acc:#ff6b5e;--acc-ink:#111;--soft:#1f232a;--code:#0c0e12;--code-ink:#e9e6df}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{white-space:nowrap;font-weight:900;letter-spacing:.5px;margin-right:auto;color:var(--ink);text-decoration:none}
+.brand b{color:var(--acc)}
+.ed{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.ed.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gh{font-size:14px;color:var(--muted);text-decoration:none}
+.hero{max-width:1240px;margin:0 auto;padding:56px 16px 24px}
+.kick{display:inline-block;font:600 13px "JetBrains Mono",monospace;color:var(--acc);letter-spacing:1px;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,5vw,56px);line-height:1.15;margin:10px 0 14px;font-weight:900;letter-spacing:-.5px}
+.meta{color:var(--muted);font-size:15px}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:var(--acc);color:var(--acc-ink);text-decoration:none;font-weight:700;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto;padding:8px 16px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px}
+nav.toc{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;font-size:14px;border-left:2px solid var(--line);padding-left:14px}
+nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:4px 0}
+nav.toc a:hover{color:var(--acc)}
+nav.toc a.l1{color:var(--ink);font-weight:700;margin-top:12px}
+main{min-width:0}
+main h1{font-size:28px;margin:48px 0 8px;padding-top:8px;border-top:3px solid var(--ink)}
+main h2{font-size:22px;margin:40px 0 10px}
+main p,main li{max-width:72ch}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:nth-child(1){white-space:nowrap}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;margin:28px 0}
+.note h2{margin-top:0;font-size:24px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 20px}
+.gallery figure{margin:0;position:relative}
+.gallery img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block;background:var(--soft)}
+.gallery figcaption{position:absolute;top:8px;left:8px;font:600 12px "JetBrains Mono",monospace;background:rgba(0,0,0,.55);color:#fff;padding:2px 8px;border-radius:999px}
+ul.titles{list-style:none;padding:0;margin:8px 0 16px}
+ul.titles li{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;max-width:none}
+.code{position:relative;margin:12px 0 16px}
+pre{background:var(--code);color:var(--code-ink);border-radius:14px;padding:20px;overflow:auto;font:14px/1.75 "Noto Sans SC","JetBrains Mono",monospace;white-space:pre-wrap;margin:0}
+code{font-family:inherit}
+.copy{border:0;cursor:pointer;font:700 13px "Noto Sans SC",sans-serif;border-radius:10px;padding:8px 12px;background:var(--acc);color:var(--acc-ink);flex:none}
+.code .copy{position:absolute;top:10px;right:10px}
+.copy.small{padding:4px 10px;font-size:12px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.copy.done{background:#2f9e44;color:#fff;border-color:#2f9e44}
+p.tags{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:none}
+.tagtext{color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center;padding:28px 16px}
+@media (max-width:900px){.bar{gap:8px}.brand{font-size:15px}.ed{font-size:12px;padding:4px 10px}.gh{display:none}.hm{display:none}.hero{padding-top:32px}.wrap{grid-template-columns:1fr}nav.toc{display:none}.note{padding:16px}.gallery{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory}.gallery figure{scroll-snap-align:start}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar"><a class="brand" href="index.html"><span class="hm">GitHub </span>Top10 <b>×</b> 小红书</a><a class="ed on" href="index.html">12 月 15 日版</a><a class="ed" href="2026-12-14.html">12 月 14 日版</a><a class="ed" href="2026-12-13.html">12 月 13 日版</a><a class="ed" href="2026-12-12.html">12 月 12 日版</a><a class="ed" href="2026-10-22.html">10 月 22 日版</a><a class="ed" href="2026-10-13.html">10 月 13 日版</a><a class="gh" href="https://github.com/ai001001/GitHub-Top10-XiaoHongShu" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div></header>
+<section class="hero">
+<span class="kick">12 月 15 日版 · 2026-12-15</span>
+<h1>GitHub 热门 Top 10 分析与小红书文案（12 月 15 日版）</h1>
+<div class="meta">数据来源：GitHub 官方 Trending 月榜（近 30 天，12/15 快照，经 GitStock 存档读取；Star/Fork 经 GitHub API 核对）。每篇笔记 3 张配图（1080×1440），标题、正文、标签都可以一键复制。</div>
+<div class="dl"><a class="btn" href="downloads/images-2026-12-15.zip" download>下载 30 张配图（zip）</a><a class="btn ghost" href="downloads/report-2026-12-15.docx" download>下载 Word 报告</a><a class="btn ghost" href="https://github.com/ai001001/GitHub-Top10-XiaoHongShu/blob/main/PROMPT.md" target="_blank" rel="noopener">可复用提示词 ↗</a></div>
+</section>
+<div class="wrap">
+<nav class="toc" aria-label="目录"><a class="l2" href="#top-10-榜单">Top 10 榜单</a><a class="l2" href="#口径与筛除说明">口径与筛除说明</a><a class="l2" href="#技术领域分类">技术领域分类</a><a class="l2" href="#技术趋势">技术趋势</a><a class="l2" href="#痛点解决">痛点解决</a><a class="l2" href="#潜力黑马推荐">潜力黑马推荐</a><a class="l1" href="#小红书笔记-每篇-3-张图-标题-正文-标签">小红书笔记（每篇：3 张图 → 标题 → 正文 → 标签）</a><a class="l2" href="#1-orca">1. Orca</a><a class="l2" href="#2-t3-code">2. T3 Code</a><a class="l2" href="#3-superpowers">3. Superpowers</a><a class="l2" href="#4-last30days">4. last30days</a><a class="l2" href="#5-cli-anything">5. CLI-Anything</a><a class="l2" href="#6-anthropics-skills">6. anthropics/skills</a><a class="l2" href="#7-minimind">7. MiniMind</a><a class="l2" href="#8-ffmpeg-skill">8. ffmpeg-skill</a><a class="l2" href="#9-stitch-skills">9. Stitch Skills</a><a class="l2" href="#10-cursor-plugins">10. Cursor Plugins</a><a class="l2" href="#数据来源">数据来源</a></nav>
+<main>
+<h2 id="top-10-榜单">Top 10 榜单</h2>
+<p>本期数据回到 GitHub 官方 Trending 月榜（12 月 15 日快照），Top 10 近 30 天一共新增 210,623 Star。最大的变化是 Agent 技能和插件占了 6 席：Superpowers、last30days、anthropics/skills、ffmpeg-skill、Stitch Skills、Cursor Plugins 合计新增 84,577 Star（约 40%）。Orca 以 +58,260 继续领跑，T3 Code（+40,791）第二。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>排名</th>
+<th>项目</th>
+<th>语言</th>
+<th>近 30 天新增 Star</th>
+<th>Fork</th>
+<th>最近推送</th>
+<th>一句话核心功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/stablyai/orca">stablyai/orca</a></td>
+<td>TypeScript</td>
+<td>58,260</td>
+<td>11,818</td>
+<td>12-15</td>
+<td>「Agent IDE」：用你自己的 Claude Code / Codex 跑一队 Bot，多个 Agent 各用独立 worktree 并行</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/pingdotgg/t3code">pingdotgg/t3code</a></td>
+<td>TypeScript</td>
+<td>40,791</td>
+<td>16,977</td>
+<td>12-15</td>
+<td>编程 Agent 的开源控制台：桌面、网页、手机遥控电脑上的 Claude Code / Codex</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/obra/superpowers">obra/superpowers</a></td>
+<td>Shell</td>
+<td>24,353</td>
+<td>30,183</td>
+<td>12-12</td>
+<td>编程 Agent 的技能框架 + 开发方法论：先问需求、写计划，再 TDD</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/mvanhorn/last30days-skill">mvanhorn/last30days-skill</a></td>
+<td>Python</td>
+<td>17,116</td>
+<td>7,661</td>
+<td>12-14</td>
+<td>Agent 技能：一句话搜遍 Reddit、X、YouTube、HN 等近 30 天的讨论，汇总成简报</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/HKUDS/CLI-Anything">HKUDS/CLI-Anything</a></td>
+<td>Python</td>
+<td>15,006</td>
+<td>6,781</td>
+<td>11-20</td>
+<td>给 GIMP、Blender、LibreOffice 等软件生成命令行接口，让 Agent 能直接操作</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/anthropics/skills">anthropics/skills</a></td>
+<td>Python</td>
+<td>14,166</td>
+<td>24,378</td>
+<td>12-04</td>
+<td>Anthropic 官方 Agent Skills 示例库，含 docx / pdf / pptx / xlsx 文档技能</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/jingyaogong/minimind">jingyaogong/minimind</a></td>
+<td>Python</td>
+<td>11,989</td>
+<td>10,038</td>
+<td>12-14</td>
+<td>从 0 训练 64M 小语言模型的完整教程和代码，单卡 3090 约 2 小时跑完 SFT</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/kajisho5/ffmpeg-skill">kajisho5/ffmpeg-skill</a></td>
+<td>Python</td>
+<td>11,181</td>
+<td>1,283</td>
+<td>12-12</td>
+<td>给编程 Agent 的本地视频剪辑技能：41 个 FFmpeg 工具 + MCP 服务器</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/google-labs-code/stitch-skills">google-labs-code/stitch-skills</a></td>
+<td>TypeScript</td>
+<td>9,400</td>
+<td>1,832</td>
+<td>12-12</td>
+<td>Google Stitch 的 Agent 技能库：用 AI 出 UI 设计稿，再转成 React 代码</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/cursor/plugins">cursor/plugins</a></td>
+<td>TypeScript</td>
+<td>8,361</td>
+<td>2,893</td>
+<td>12-14</td>
+<td>Cursor 官方插件规范和插件市场，收录 300 多个插件</td>
+</tr>
+</tbody>
+</table></div>
+<p>「近 30 天新增 Star」是 GitHub 官方 Trending 月榜上的「stars this month」，取自 GitStock 的月榜快照（2026-12-15，抓取副本时间 00:44 UTC，即北京时间 8:44）。Fork、语言、最近推送、协议来自 GitHub API（2026-12-15 约 03:15 UTC 查询），总 Star 和 Fork 都是精确值。</p>
+<p>和上一期（12 月 14 日版，moststarred 近 30 天榜）比，Orca、T3 Code、Superpowers 三个项目留在榜上；dsh-Go、mattpocock/skills、Modern Web Guidance、Ponytail、ECC、Firecrawl、Strata 换成了 last30days、CLI-Anything、anthropics/skills、MiniMind、ffmpeg-skill、Stitch Skills、Cursor Plugins。主要原因是数据源变了：GitHub 官方月榜只列 15 个项目，而且入榜按 GitHub 自己的热度算法，不是单纯按新增 Star，所以上一期的几个高增长项目这次不在名单里（见下文「数据可靠性」）。</p>
+<h2 id="口径与筛除说明">口径与筛除说明</h2>
+<p>GitHub 官方 Trending 月榜页面本次无法直接打开（请求未获放行），GitHub API 也只能通过搜索接口查询仓库信息。因此本期用 GitStock 每天保存的 GitHub Trending 月榜快照（2026-12-15 版），读取每个项目的「stars this month」；再用 GitHub 搜索 API 逐个核对总 Star、Fork、语言、创建时间、最近推送和协议。GitNova 月榜页面本次同样请求未获放行，没有采用。</p>
+<ul>
+<li><strong>时间窗口</strong>：GitHub Trending 的「This month」口径，即截至 2026 年 12 月 15 日的近 30 天。这是 PROMPT.md 要求的标准口径。</li>
+<li><strong>排序</strong>：GitHub 月榜的显示顺序不等于新增 Star 顺序，本期按「stars this month」从高到低重排；排除下列项目后顺延补位。</li>
+<li><strong>排除的 3 个项目</strong>（按数字本应进入前 10）：</li>
+<li>BaaRai/ARTEX（+38,397，原第 3）：AI 自动化渗透测试平台，属于攻击性安全工具，不适合在大众平台推广；Star/Fork 约 2.8:1（41,725 / 15,024），比例也异常。上一期同样排除。</li>
+<li>elementalsouls/Claude-BugHunter（+32,907，原第 4）：给 Claude Code 的漏洞挖掘和外部红队技能包（85 个技能、攻击矩阵），按与 ARTEX 相同的标准排除。</li>
+<li>p-e-w/heretic（+6,743，原第 13，排在 Cursor Plugins 之前）：用于去除大模型的安全审查（「Remove censorship」），属于绕过模型安全机制一类，有合规风险。这一条是编辑判断，发布前可复核。</li>
+<li><strong>刚好落榜</strong>：arjun988/blender-skills（+4,896）、LadybirdBrowser/ladybird（+4,881）。</li>
+<li><strong>数据可靠性</strong>：</li>
+<li>官方月榜只有 15 个项目，排除 3 个后剩 12 个，第 11、12 名之后没有可补位的官方数据。</li>
+<li>和上一期 moststarred 数字对照：Orca +58,260（moststarred 截至 12/13 为 +55,161）、T3 Code +40,791（+40,274）、Superpowers +24,353（+21,179），口径相近，差异来自截止日期和统计方法。</li>
+<li><strong>不一致之处</strong>：上一期 moststarred 显示 dsh-Go（+29,194）、mattpocock/skills（+23,465）、Modern Web Guidance（+22,245）、Ponytail（+21,599）、ECC（+20,963）、Firecrawl（+19,202）、Strata（+18,435）的近 30 天增长都高于本期第 4 名，但它们不在官方月榜的 15 个项目里。GitHub Trending 不公开入榜算法，本期以官方榜为准，没有把两个来源混排。</li>
+<li>近 30 天新增数是第三方站点保存的官方榜快照，本次没能直接打开 github.com/trending 交叉核对，发布前建议再看一眼官方页面。</li>
+<li>ffmpeg-skill 9 月才创建、总 Star 16,764、Fork 1,283（约 13:1），比例正常，但作者是个人账号，增长较快，关注者数量本次没拿到，标为「待核实」。</li>
+<li>anthropics/skills 和 cursor/plugins 的 API 都没有识别出仓库级协议：前者 README 写明多数技能为 Apache 2.0，后者 README 末尾写 MIT，以各目录内的 LICENSE 为准。</li>
+</ul>
+<h2 id="技术领域分类">技术领域分类</h2>
+<p>四类里，AI 编程 Agent 工作台占 47%（99,051），Agent 技能与插件占 40%（84,577）。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>领域</th>
+<th>项目</th>
+<th>近 30 天新增 Star 合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 编程 Agent 工作台 / 遥控</td>
+<td>Orca、T3 Code</td>
+<td>99,051</td>
+</tr>
+<tr>
+<td>Agent 技能与插件</td>
+<td>Superpowers、last30days、anthropics/skills、ffmpeg-skill、Stitch Skills、Cursor Plugins</td>
+<td>84,577</td>
+</tr>
+<tr>
+<td>让软件 Agent 化（CLI）</td>
+<td>CLI-Anything</td>
+<td>15,006</td>
+</tr>
+<tr>
+<td>大模型训练 / 学习</td>
+<td>MiniMind</td>
+<td>11,989</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="技术趋势">技术趋势</h2>
+<p>最受关注的方向是：编程 Agent 的「插件商店」已经成形，大厂和个人都在往里放技能。</p>
+<ol>
+<li><strong>Skills 成为通用分发格式</strong>：Top 10 里 6 个是技能或插件，合计 +84,577。安装方式高度统一：Claude Code 用 <code>/plugin marketplace add</code>，其他 Agent 用 <code>npx skills add</code>。last30days、Stitch Skills 都写明支持 Agent Skills 开放标准。</li>
+<li><strong>平台方亲自下场</strong>：Anthropic（anthropics/skills，+14,166）、Google（Stitch Skills，+9,400）、Cursor（cursor/plugins，+8,361）三家官方仓库同时上榜，合计 +31,927。</li>
+<li><strong>技能从「写代码」走向「干杂活」</strong>：last30days 做社交媒体调研，ffmpeg-skill 剪视频，CLI-Anything 让 Agent 操作 GIMP、Blender、Zotero 等桌面软件。Agent 的能力边界在往办公和创作扩展。</li>
+<li><strong>编程 Agent 的「工位」和「遥控器」</strong>：Orca 和 T3 Code 合计 +99,051，占 Top 10 近一半。两者都强调「用你自己的订阅」、手机端接管、worktree 隔离。</li>
+<li><strong>自己动手训小模型</strong>：MiniMind 近 30 天 +11,989，总 Star 约 7.7 万。它把预训练、SFT、LoRA、DPO、PPO / GRPO 全流程用 PyTorch 从 0 实现，是本期唯一的模型训练类项目。</li>
+</ol>
+<h2 id="痛点解决">痛点解决</h2>
+<p>这批项目主要解决三类问题：Agent 管不过来、Agent 能力不够、想弄懂大模型怎么训出来。</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>对应项目</th>
+<th>怎么解决</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多个 Agent 同时改代码，互相覆盖</td>
+<td>Orca</td>
+<td>每个任务一个独立的 git worktree，大任务自动拆给多个 Agent</td>
+</tr>
+<tr>
+<td>离开电脑就没法看 Agent 进度</td>
+<td>T3 Code</td>
+<td>一个服务端，桌面、网页、手机 App 看到同一批对话</td>
+</tr>
+<tr>
+<td>AI 跳过设计直接写代码</td>
+<td>Superpowers</td>
+<td>先追问需求、分段确认设计，再写计划、TDD、评审</td>
+</tr>
+<tr>
+<td>想知道一个话题最近大家在聊什么</td>
+<td>last30days</td>
+<td>并行搜 Reddit、X、YouTube、HN、Polymarket 等，按点赞和热度汇总</td>
+</tr>
+<tr>
+<td>软件没有 API，Agent 用不了</td>
+<td>CLI-Anything</td>
+<td>为每个软件生成命令行接口和 SKILL.md，Agent 直接调用</td>
+</tr>
+<tr>
+<td>不知道技能该怎么写</td>
+<td>anthropics/skills</td>
+<td>官方示例和模板，一个文件夹 + 一个 SKILL.md 就是一个技能</td>
+</tr>
+<tr>
+<td>想弄懂大模型训练，但没有大显卡</td>
+<td>MiniMind</td>
+<td>64M 参数，单卡 3090 约 2 小时跑完一轮 SFT</td>
+</tr>
+<tr>
+<td>剪视频要手敲 FFmpeg 命令</td>
+<td>ffmpeg-skill</td>
+<td>41 个封装好的工具，Agent 剪完还会自己检查时长、画幅、响度</td>
+</tr>
+<tr>
+<td>AI 生成的页面没有设计感</td>
+<td>Stitch Skills</td>
+<td>先在 Stitch 出设计稿，再转成 React / React Native 组件</td>
+</tr>
+<tr>
+<td>找不到靠谱的 Cursor 插件</td>
+<td>Cursor Plugins</td>
+<td>官方插件市场仓库，300 多个插件按分类列出</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="潜力黑马推荐">潜力黑马推荐</h2>
+<p>推荐 ffmpeg-skill、CLI-Anything、last30days：分别代表「Agent 剪视频」「让所有软件都能被 Agent 调用」「Agent 做调研」。</p>
+<ol>
+<li><strong>ffmpeg-skill（加速最快）</strong>：9 月 3 日创建，总 Star 16,764，其中 11,181 是近 30 天新增（约 2/3）。纯 Python 标准库 + 本地 FFmpeg，不上云、不要 API Key，<code>npx ffmpeg-skill setup</code> 一条命令装好。风险：个人项目，Fork 只有 1,283，社区还在早期；关注者数量待核实。</li>
+<li><strong>CLI-Anything（创新度最高）</strong>：HKUDS 团队出品，思路是「给每个软件做一个 Agent 能用的命令行」，已覆盖 GIMP、Blender、LibreOffice、Zotero、QGIS 等。风险：最近一次推送是 11 月 20 日，更新节奏放缓；很多 CLI 需要先装好原软件。</li>
+<li><strong>last30days（落地价值最高）</strong>：总 Star 约 8.4 万，支持 50 多种 Agent 宿主，Reddit、HN、Polymarket、GitHub 无需配置即可用。风险：X、YouTube 等来源需要额外配置或第三方 Key；调研对象涉及个人时要注意隐私，各平台条款也要遵守。</li>
+</ol>
+<p>Orca、T3 Code、Superpowers、anthropics/skills 在本月之前已是 10 万 Star 以上的大项目，算不上「黑马」。</p>
+<h1 id="小红书笔记-每篇-3-张图-标题-正文-标签">小红书笔记（每篇：3 张图 → 标题 → 正文 → 标签）</h1>
+<article class="note"><h2 id="1-orca">1. Orca</h2>
+<div class="gallery"><figure><a href="assets/2026-12-15/01-1.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/01-1.png" alt="Orca 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-12-15/01-2.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/01-2.png" alt="Orca 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-12-15/01-3.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/01-3.png" alt="Orca 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：几个 AI 同时改代码总打架？这个开源工具给每个 AI 一个独立工位</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：一个人带一支 AI 编程队！这个工具 30 天涨了 5.8 万星！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：GitHub 神仙项目｜白嫖一个能同时指挥 Claude Code + Codex 的工作台</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">同时开了 Claude Code 和 Codex，
+结果两个 AI 改同一个文件，互相覆盖😭
+
+🚀 Orca：开源的「Agent IDE」
+近 30 天新增 5.8 万+ Star，排名第一
+
+💡 核心亮点
+• 每个任务一个独立的 git worktree，Agent 互不干扰
+• 大任务交给一个 Agent，它会拆分给多个工人 Agent
+• 在 Slack、Linear、GitHub 里叫 Bot 修 bug，回来就是测试过的 PR
+• 可以连远程服务器或 SSH 主机，笔记本合上也继续跑
+🔥 手机 App 配对后，Agent 需要你时会提醒，直接回复就行
+
+👀 谁适合用
+✅ 同时订阅了多个 AI 编程工具的开发者
+✅ 想让几个 AI 并行干活、自己做评审的人
+✅ 习惯把任务丢给 AI、自己去开会的打工人
+
+🛠 怎么装
+GitHub 搜 stablyai/orca
+官网下载桌面应用；手机端在 App Store / Google Play
+按 README 安装
+
+⚠️ 必要提醒
+用的是你自己已有的 Claude Code / Codex 订阅，模型费用另算
+MIT 协议
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #AI编程 #ClaudeCode #程序员干货 #AI效率工具 #打工人必备</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="2-t3-code">2. T3 Code</h2>
+<div class="gallery"><figure><a href="assets/2026-12-15/02-1.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/02-1.png" alt="T3 Code 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-12-15/02-2.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/02-2.png" alt="T3 Code 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-12-15/02-3.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/02-3.png" alt="T3 Code 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：AI 跑代码时人不在电脑前？用手机就能遥控 Claude Code</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：告别守着电脑！手机遥控 AI 写代码，30 天涨了 4 万星！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：GitHub 神仙项目｜白嫖一个手机端 Claude Code / Codex 控制台</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">让 AI 跑个大任务，
+人一离开电脑，就不知道它是卡住了还是跑完了😩
+
+🚀 T3 Code：编程 Agent 的开源控制台
+近 30 天新增 4 万+ Star，总 Star 破 10 万
+
+💡 核心亮点
+• 支持 Claude Code、Codex、OpenCode 等多种 Agent
+• 桌面、网页、iOS / Android 看到同一批对话
+• 对话中途可以换模型，还能让 Claude 把任务交给 Codex
+• 每个对话可用独立 worktree，一键提交、推送、开 PR
+🔥 不卖 token，驱动的是你已经登录的 Agent
+
+👀 谁适合用
+✅ 经常让 AI 跑长任务的开发者
+✅ 通勤路上也想盯一下进度的打工人
+✅ 同时用几家 AI 编程工具、想统一入口的人
+
+🛠 怎么装
+GitHub 搜 pingdotgg/t3code
+macOS：brew install --cask t3-code
+Windows：winget install T3Tools.T3Code
+不想安装可先试：npx t3@latest
+
+⚠️ 必要提醒
+需要先装好并登录一个 Agent（如 Claude Code、Codex）
+源码 MIT 协议，但 T3 Code 名称和 Logo 受商标保护
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #AI编程 #ClaudeCode #Codex #程序员日常 #AI效率工具</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="3-superpowers">3. Superpowers</h2>
+<div class="gallery"><figure><a href="assets/2026-12-15/03-1.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/03-1.png" alt="Superpowers 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-12-15/03-2.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/03-2.png" alt="Superpowers 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-12-15/03-3.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/03-3.png" alt="Superpowers 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：AI 一上来就写代码、越改越乱？先让它头脑风暴、写计划</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：33 万星的 AI 编程方法论！30 天又涨了 2.4 万星！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：GitHub 神仙项目｜白嫖一整套 AI 编程开发流程技能</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">需求还没想清楚，AI 已经写完了，
+结果推倒重来三次😵‍💫
+
+🚀 Superpowers：编程 Agent 的技能框架 + 开发方法论
+总 Star 约 33.8 万，近 30 天新增 2.4 万+
+
+💡 核心亮点
+• 动手前先追问「你到底想做什么」
+• 设计分成小段给你确认，不用读长文
+• 计划写到「新手也能照着做」的粒度
+• 坚持红-绿 TDD，子 Agent 逐个任务推进并互相评审
+🔥 技能自动触发，装好后不用记任何命令
+
+👀 谁适合用
+✅ 用 Claude Code、Cursor、Codex 的开发者
+✅ 想让 AI 按工程流程干活的团队
+✅ 正在摸索 AI 编程最佳实践的人
+
+🛠 怎么装
+GitHub 搜 obra/superpowers
+Claude Code：/plugin install superpowers@claude-plugins-official
+Cursor：/add-plugin superpowers
+其他 Agent 按 README 安装
+
+⚠️ 必要提醒
+技能本身免费，AI 编程工具和模型费用另算
+MIT 协议
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #AI编程 #ClaudeCode #TDD #程序员干货 #软件工程</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="4-last30days">4. last30days</h2>
+<div class="gallery"><figure><a href="assets/2026-12-15/04-1.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/04-1.png" alt="last30days 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-12-15/04-2.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/04-2.png" alt="last30days 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-12-15/04-3.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/04-3.png" alt="last30days 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：想知道一个话题最近大家在聊什么？不用刷 10 个 App 了</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：强烈推荐！一句话搜遍 Reddit + X + YouTube，30 天涨了 1.7 万星！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：GitHub 神仙项目｜白嫖一个会自己做调研的 AI 技能</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">明天要见客户 / 要写选题，
+Reddit、X、YouTube、HN 挨个翻，一下午就没了🥲
+
+🚀 last30days：会做社交调研的 Agent 技能
+近 30 天新增 1.7 万+ Star，总 Star 约 8.4 万
+
+💡 核心亮点
+• 一句 /last30days 话题，并行搜 Reddit、X、YouTube、HN 等
+• 按点赞、播放、Polymarket 赔率排序，不按 SEO
+• 最后由 AI 汇总成一份简报，附原帖引用
+• Reddit、HN、Polymarket、GitHub 开箱即用，不用配置
+🔥 名字就是卖点：只看「最近 30 天」大家真正在聊什么
+
+👀 谁适合用
+✅ 做选题、写周报的内容创作者
+✅ 开会前想快速了解一家公司的打工人
+✅ 想追最新 AI 动态的开发者
+
+🛠 怎么装
+GitHub 搜 mvanhorn/last30days-skill
+Claude Code：/plugin marketplace add mvanhorn/last30days-skill
+其他 Agent：npx skills add mvanhorn/last30days-skill -g
+
+⚠️ 必要提醒
+X、YouTube 等部分来源需要额外配置，个别来源要第三方 API Key
+调研个人时注意隐私，遵守各平台条款
+MIT 协议
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #AI效率工具 #ClaudeCode #信息检索 #内容创作 #打工人必备</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="5-cli-anything">5. CLI-Anything</h2>
+<div class="gallery"><figure><a href="assets/2026-12-15/05-1.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/05-1.png" alt="CLI-Anything 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-12-15/05-2.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/05-2.png" alt="CLI-Anything 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-12-15/05-3.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/05-3.png" alt="CLI-Anything 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：软件没有 API，AI 就用不了？给它生成一个命令行</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：让所有软件都能被 AI 操作！这个开源项目 30 天涨了 1.5 万星！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：GitHub 神仙项目｜白嫖一个让 AI 会用 GIMP、Blender 的工具箱</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">想让 AI 帮你修图、建模、排版，
+结果它只会说「请您手动打开软件」😮‍💨
+
+🚀 CLI-Anything：让所有软件都能被 Agent 调用
+近 30 天新增 1.5 万+ Star，总 Star 约 7.4 万
+
+💡 核心亮点
+• 给软件生成命令行接口，Agent 用文字命令直接操作
+• 已覆盖 GIMP、Blender、LibreOffice、Zotero、QGIS 等
+• CLI-Hub 一行命令浏览、安装社区做好的 CLI
+• 每个 CLI 自带 SKILL.md，Agent 自己能读懂怎么用
+🔥 输出结构化 JSON，Agent 不用猜屏幕上有什么
+
+👀 谁适合用
+✅ 想让 AI 帮忙处理图片、文档、3D 的人
+✅ 用 Claude Code、Cursor、OpenClaw 的开发者
+✅ 想给自家软件做 Agent 接口的团队
+
+🛠 怎么装
+GitHub 搜 HKUDS/CLI-Anything
+pip install cli-anything-hub
+cli-hub list 浏览，cli-hub install gimp 安装
+
+⚠️ 必要提醒
+CLI 只是「遥控器」，原软件（GIMP、Blender 等）要另外装好
+Apache-2.0 协议
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #AI效率工具 #AIAgent #ClaudeCode #程序员干货 #自动化</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="6-anthropics-skills">6. anthropics/skills</h2>
+<div class="gallery"><figure><a href="assets/2026-12-15/06-1.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/06-1.png" alt="anthropics/skills 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-12-15/06-2.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/06-2.png" alt="anthropics/skills 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-12-15/06-3.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/06-3.png" alt="anthropics/skills 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：不知道 Agent 技能怎么写？直接看官方示例</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：Claude 官方技能库！20 万星，30 天又涨了 1.4 万星！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：GitHub 神仙项目｜白嫖 Claude 做 Word、PPT、Excel 的官方技能</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">网上的 AI 技能教程一大堆，
+照着写了一个，Claude 根本不调用😶
+
+🚀 anthropics/skills：Anthropic 官方 Agent Skills 示例库
+近 30 天新增 1.4 万+ Star，总 Star 约 20.8 万
+
+💡 核心亮点
+• 一个文件夹 + 一个 SKILL.md，就是一个技能
+• 收录创意设计、开发、企业办公等示例技能
+• 公开了 docx / pdf / pptx / xlsx 文档技能的实现
+• 附带 Agent Skills 规范和技能模板
+🔥 SKILL.md 只需要 name 和 description 两个字段就能跑
+
+👀 谁适合用
+✅ 想给团队写专属技能的开发者
+✅ 想让 Claude Code 处理办公文档的人
+✅ 想搞懂 Skills 原理的 AI 爱好者
+
+🛠 怎么装
+GitHub 搜 anthropics/skills
+在 Claude Code 里：/plugin marketplace add anthropics/skills
+再选 document-skills 或 example-skills 安装
+
+⚠️ 必要提醒
+官方说明：仅用于演示和学习，正式使用前请自行测试
+多数技能为 Apache 2.0，以各目录内的 LICENSE 为准
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #Claude #ClaudeCode #AISkills #AI办公 #程序员干货</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="7-minimind">7. MiniMind</h2>
+<div class="gallery"><figure><a href="assets/2026-12-15/07-1.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/07-1.png" alt="MiniMind 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-12-15/07-2.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/07-2.png" alt="MiniMind 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-12-15/07-3.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/07-3.png" alt="MiniMind 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：大模型原理看了 10 遍还是懵？自己从 0 训一个就懂了</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：3 块钱 + 2 小时，训出你自己的大模型！7.7 万星国产开源项目！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：GitHub 神仙项目｜白嫖一套从预训练到 RLHF 的大模型全流程代码</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">Transformer、SFT、RLHF 名词背了一堆，
+真让自己训一个模型，完全不知道从哪下手🤯
+
+🚀 MiniMind：从 0 训练 64M 小语言模型
+近 30 天新增 1.2 万 Star，总 Star 约 7.7 万
+
+💡 核心亮点
+• 主线模型约 64M 参数，个人显卡也能训
+• 预训练、SFT、LoRA、DPO、PPO / GRPO 全流程开源
+• 核心算法全部用 PyTorch 原生实现，不套高层框架
+• 结构对齐 Qwen3，还有 MoE 版本
+🔥 单卡 3090 约 2 小时跑完一轮 SFT，GPU 租用约 3 块钱
+
+👀 谁适合用
+✅ 想真正弄懂大模型训练的学生
+✅ 想转 AI 方向的程序员
+✅ 想做小模型实验的研究者
+
+🛠 怎么装
+GitHub 搜 jingyaogong/minimind
+git clone --depth 1 https://github.com/jingyaogong/minimind
+cd minimind &amp;&amp; pip install -r requirements.txt
+训练和推理命令按 README
+
+⚠️ 必要提醒
+「2 小时」「3 块钱」是作者在单张 3090 上的实测，换显卡结果不同
+64M 小模型适合学习，别指望它达到商用大模型水平
+Apache-2.0 协议
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #大模型 #深度学习 #AI学习 #程序员干货 #PyTorch</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="8-ffmpeg-skill">8. ffmpeg-skill</h2>
+<div class="gallery"><figure><a href="assets/2026-12-15/08-1.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/08-1.png" alt="ffmpeg-skill 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-12-15/08-2.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/08-2.png" alt="ffmpeg-skill 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-12-15/08-3.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/08-3.png" alt="ffmpeg-skill 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：剪个短视频还要学 FFmpeg 命令？让 AI 帮你剪</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：告别手敲 FFmpeg！给 AI 装上剪辑技能，30 天涨了 1.1 万星！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：GitHub 神仙项目｜白嫖一个本地 AI 剪辑师，不上云不要 Key</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">横屏视频要改竖屏、加字幕、调响度，
+搜了半天 FFmpeg 参数，还是报错😫
+
+🚀 ffmpeg-skill：给编程 Agent 的本地视频剪辑技能
+近 30 天新增 1.1 万+ Star
+
+💡 核心亮点
+• 41 个 FFmpeg 工具：剪切、拼接、去静音、字幕、调色
+• 改画幅、调响度、按平台导出一步到位
+• 剪完自动检查时长、分辨率、响度，确认再交付
+• 不会覆盖原素材，输出和输入同名会被拒绝
+🔥 不上云、不要 API Key，素材全程留在本机
+
+👀 谁适合用
+✅ 做短视频、播客的内容创作者
+✅ 用 Claude Code、Cursor、Codex 的开发者
+✅ 不想上传素材到云端剪辑的人
+
+🛠 怎么装
+GitHub 搜 kajisho5/ffmpeg-skill
+npx ffmpeg-skill setup
+（需要 Node 16+、Python 3.10+，会帮你装 FFmpeg）
+
+⚠️ 必要提醒
+个人开发者项目，9 月刚创建，建议先在副本素材上试
+剪辑他人视频注意版权
+MIT 协议
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #视频剪辑 #FFmpeg #AI效率工具 #ClaudeCode #自媒体工具</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="9-stitch-skills">9. Stitch Skills</h2>
+<div class="gallery"><figure><a href="assets/2026-12-15/09-1.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/09-1.png" alt="Stitch Skills 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-12-15/09-2.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/09-2.png" alt="Stitch Skills 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-12-15/09-3.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/09-3.png" alt="Stitch Skills 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：AI 写的页面丑到没法看？先让它出设计稿再写代码</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：Google 官方出品！AI 设计稿一键转 React，30 天涨了 9,400 星！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：GitHub 神仙项目｜白嫖 Google Stitch 的 AI 设计技能包</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">让 AI 写个页面，功能都对，
+就是一眼「程序员审美」😅
+
+🚀 Stitch Skills：Google Stitch 的 Agent 技能库
+近 30 天新增 9,400 Star
+
+💡 核心亮点
+• 一句话生成 UI 设计稿，还能出多个变体
+• 设计稿转 React、React Native 组件
+• 从现有代码里提取设计系统，写成 DESIGN.md
+• 能把 Stitch 项目做成 Remotion 演示视频
+🔥 支持 Claude Code、Codex、Cursor、Gemini CLI 等多种 Agent
+
+👀 谁适合用
+✅ 没有设计师的独立开发者
+✅ 想快速出原型的产品经理
+✅ 想统一 UI 风格的前端团队
+
+🛠 怎么装
+GitHub 搜 google-labs-code/stitch-skills
+先在 Stitch 设置里创建 API Key，并添加 Stitch MCP 服务器
+再执行：npx skills add google-labs-code/stitch-skills --skill '*'
+
+⚠️ 必要提醒
+需要 Stitch API Key（Google 账号）
+Apache-2.0 协议
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #UI设计 #AI编程 #前端开发 #独立开发 #程序员干货</span><button class="copy small" type="button">复制标签</button></p>
+</article><article class="note"><h2 id="10-cursor-plugins">10. Cursor Plugins</h2>
+<div class="gallery"><figure><a href="assets/2026-12-15/10-1.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/10-1.png" alt="Cursor Plugins 首图" loading="lazy" width="1080" height="1440"></a><figcaption>1/3</figcaption></figure><figure><a href="assets/2026-12-15/10-2.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/10-2.png" alt="Cursor Plugins 内页 2" loading="lazy" width="1080" height="1440"></a><figcaption>2/3</figcaption></figure><figure><a href="assets/2026-12-15/10-3.png" target="_blank" rel="noopener"><img src="assets/2026-12-15/10-3.png" alt="Cursor Plugins 内页 3" loading="lazy" width="1080" height="1440"></a><figcaption>3/3</figcaption></figure></div>
+
+<p><strong>标题备选</strong></p>
+<ul class="titles">
+<li><span>A 痛点吸睛型：Cursor 插件不知道装哪个？官方清单都在这</span><button class="copy small" type="button">复制</button></li>
+<li><span>B 惊叹号强引流型：Cursor 官方插件市场开源！300+ 插件，30 天涨了 8,300 星！</span><button class="copy small" type="button">复制</button></li>
+<li><span>C 干货白嫖型：GitHub 神仙项目｜白嫖 Cursor 官方插件全家桶</span><button class="copy small" type="button">复制</button></li>
+</ul>
+<p><strong>正文</strong></p>
+<div class="code"><button class="copy" type="button">复制正文</button><pre><code class="language-text">网上搜 Cursor 插件，一半是过期的，
+另一半不知道安不安全🤔
+
+🚀 cursor/plugins：Cursor 官方插件规范和插件市场
+近 30 天新增 8,300+ Star
+
+💡 核心亮点
+• 表格列出 300 多个插件，按分类整理
+• 有 Cursor 团队自己的工作流：PR 评审、并行云端 Agent
+• 也有 Gmail、Google Docs、GitHub、Playwright 等集成
+• 每个插件一个目录，带 plugin.json 清单
+🔥 想自己做插件？有 Create Plugin 脚手架可以直接用
+
+👀 谁适合用
+✅ 天天用 Cursor 写代码的开发者
+✅ 想把公司工具接进 Cursor 的团队
+✅ 想发布自己插件的开发者
+
+🛠 怎么装
+GitHub 搜 cursor/plugins
+在 Cursor 插件市场里搜索安装，按 README
+
+⚠️ 必要提醒
+第三方集成需要登录对应账号，注意授权范围
+README 写 MIT 协议，仓库未检测到 LICENSE 文件，待核实
+</code></pre></div>
+<p class="tags"><strong>标签</strong><span class="tagtext">#GitHub神仙项目 #开源工具 #Cursor #AI编程 #程序员干货 #AI效率工具 #插件推荐</span><button class="copy small" type="button">复制标签</button></p>
+</article><h2 id="数据来源">数据来源</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/trending?since=monthly">GitHub Trending 月榜</a>：2026-12-15 尝试打开，请求未获放行，未能直接读取</li>
+<li><a target="_blank" rel="noopener" href="https://gitstock.org/trending/monthly/2026-12-15">GitStock · GitHub Monthly Trending Snapshot（2026-12-15）</a>：GitHub 官方 Trending 月榜的每日快照，15 个项目的语言、总 Star、Fork、「stars this month」，抓取副本时间 2026-12-15 00:44 UTC</li>
+<li>GitHub 搜索 API（<code>search/repositories?q=repo:owner/name</code>）：15 个项目的总 Star、Fork、语言、创建时间、最近推送、协议，查询时间 2026-12-15 约 03:15 UTC</li>
+<li><a target="_blank" rel="noopener" href="https://gitnova.dev/en/month/2026-12">GitNova · 2026 年 12 月 Star 增长榜</a>：2026-12-15 请求未获放行，未采用；<a target="_blank" rel="noopener" href="https://gitnova.dev/en/week/2026-W47">GitNova 第 47 周页面</a> 可读取，仅用于确认站点导航</li>
+<li>项目 README（GitHub raw，2026-12-15 读取）：<a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/stablyai/orca/HEAD/README.md">Orca</a> · <a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/pingdotgg/t3code/HEAD/README.md">T3 Code</a> · <a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/obra/superpowers/HEAD/README.md">Superpowers</a> · <a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/mvanhorn/last30days-skill/HEAD/README.md">last30days</a> · <a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/HKUDS/CLI-Anything/HEAD/README.md">CLI-Anything</a> · <a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/anthropics/skills/HEAD/README.md">anthropics/skills</a> · <a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/jingyaogong/minimind/HEAD/README.md">MiniMind</a> · <a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/kajisho5/ffmpeg-skill/HEAD/README.md">ffmpeg-skill</a> · <a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/google-labs-code/stitch-skills/HEAD/README.md">Stitch Skills</a> · <a target="_blank" rel="noopener" href="https://raw.githubusercontent.com/cursor/plugins/HEAD/README.md">Cursor Plugins</a></li>
+<li>对照数据：上一期（12 月 14 日版）moststarred 近 30 天榜</li>
+</ul>
+<p>安装命令都摘自各项目 README。发布前请到各仓库核对最新 Star 数和安装方式，尤其是：近 30 天新增数（本期来自第三方保存的官方榜快照）、anthropics/skills 和 cursor/plugins 的协议、ffmpeg-skill 的关注者数量，以及 dsh-Go、Ponytail 等高增长项目为什么没进官方月榜。</p></main>
+</div>
+<footer>数据为抓取当日快照，发布前请到各项目 GitHub 仓库核对 Star 数与安装方式。· <a href="https://github.com/ai001001/GitHub-Top10-XiaoHongShu" target="_blank" rel="noopener">源码与生成脚本</a></footer>
+<script>
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('.copy'); if(!b) return;
+  let t='';
+  if(b.closest('.code')) t=b.closest('.code').querySelector('code').innerText;
+  else if(b.closest('li')) t=b.closest('li').querySelector('span').innerText.replace(/^[ABC] [^：]*：/,'');
+  else if(b.closest('.tags')) t=b.closest('.tags').querySelector('.tagtext').innerText;
+  try{await navigator.clipboard.writeText(t.trim());}catch(_){const a=document.createElement('textarea');a.value=t.trim();document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}
+  const o=b.textContent;b.textContent='已复制';b.classList.add('done');setTimeout(()=>{b.textContent=o;b.classList.remove('done')},1400);
+});
+</script>
+</body>
+</html>
