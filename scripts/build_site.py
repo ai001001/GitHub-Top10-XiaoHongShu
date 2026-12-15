@@ -9,6 +9,7 @@ import markdown
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EDITIONS = [  # newest first
+    dict(date="2026-12-15", label="12 月 15 日版", source="GitHub 官方 Trending 月榜（近 30 天，12/15 快照，经 GitStock 存档读取；Star/Fork 经 GitHub API 核对）"),
     dict(date="2026-12-14", label="12 月 14 日版", source="moststarred 近 30 天增长榜（截至 12/13，数据来自 GitHub star 历史；GitHub 官方月榜返回旧缓存、GitNova 月榜未能读取）"),
     dict(date="2026-12-13", label="12 月 13 日版", source="GitNova 12 月增长榜（12/1–12/13 上午，本月至今；GitHub 官方月榜返回旧缓存未采用）"),
     dict(date="2026-12-12", label="12 月 12 日版", source="GitNova 12 月增长榜（12/1–12/12，本月至今；GitHub 官方月榜返回旧缓存未采用）"),
